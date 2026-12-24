@@ -41,7 +41,7 @@
             <img src="assets/logo-mark.svg" alt="A to Z Travels Emblem" width="42" height="42">
             <div class="logo-text">
                 <div class="ln">A to Z Travels</div>
-                <div class="ls">Umrah &amp; Gulf Services</div>
+                <div class="ls" data-i18n="brand_tagline">Umrah &amp; Gulf Services</div>
             </div>
         </a>
         <div class="nav-right">
@@ -120,11 +120,11 @@
                 <form class="flight-search-box v2" onsubmit="event.preventDefault(); searchFlights();">
                     <div class="search-group">
                         <label for="f_from" data-i18n="fs_from">From</label>
-                        <input type="text" id="f_from" list="airports" class="search-input" placeholder="e.g. Chennai (MAA)" required>
+                        <input type="text" id="f_from" list="airports" class="search-input" placeholder="e.g. Chennai (MAA)" data-i18n-placeholder="fs_ph_from" required>
                     </div>
                     <div class="search-group">
                         <label for="f_to" data-i18n="fs_to">To</label>
-                        <input type="text" id="f_to" list="airports" class="search-input" placeholder="e.g. Dubai (DXB)" required>
+                        <input type="text" id="f_to" list="airports" class="search-input" placeholder="e.g. Dubai (DXB)" data-i18n-placeholder="fs_ph_to" required>
                     </div>
                     <div class="search-group">
                         <label for="f_date" data-i18n="fs_date">Departure Date</label>
@@ -137,20 +137,20 @@
                     <div class="search-group">
                         <label for="f_pax" data-i18n="fs_pax">Passengers</label>
                         <select id="f_pax" class="search-input">
-                            <option value="1 Adult">1 Adult</option>
-                            <option value="2 Adults">2 Adults</option>
-                            <option value="3 Adults">3 Adults</option>
-                            <option value="4 Adults">4 Adults</option>
-                            <option value="Family (2A + Children)">Family (2A + Children)</option>
-                            <option value="Group (5+ Passengers)">Group (5+ Passengers)</option>
+                            <option value="1 Adult" data-i18n="fs_p1">1 Adult</option>
+                            <option value="2 Adults" data-i18n="fs_p2">2 Adults</option>
+                            <option value="3 Adults" data-i18n="fs_p3">3 Adults</option>
+                            <option value="4 Adults" data-i18n="fs_p4">4 Adults</option>
+                            <option value="Family (2A + Children)" data-i18n="fs_p5">Family (2A + Children)</option>
+                            <option value="Group (5+ Passengers)" data-i18n="fs_p6">Group (5+ Passengers)</option>
                         </select>
                     </div>
                     <div class="search-group">
                         <label for="f_class" data-i18n="fs_class">Class</label>
                         <select id="f_class" class="search-input">
-                            <option>Economy</option>
-                            <option>Business</option>
-                            <option>First Class</option>
+                            <option value="Economy" data-i18n="fs_c1">Economy</option>
+                            <option value="Business" data-i18n="fs_c2">Business</option>
+                            <option value="First Class" data-i18n="fs_c3">First Class</option>
                         </select>
                     </div>
                     <div class="search-group" style="grid-column: 1 / -1;">
@@ -202,9 +202,9 @@
                     </button>
                     <div class="doc-body">
                         <ul class="doc-list">
-                            <li>Original Passport Scanned Color Copy (Min 6 months validity)</li>
-                            <li>Latest White Background Passport Size Photo</li>
-                            <li>PAN Card Copy for all adults</li>
+                            <li data-i18n="gv_l1">Original Passport Scanned Color Copy (Min 6 months validity)</li>
+                            <li data-i18n="gv_l2">Latest White Background Passport Size Photo</li>
+                            <li data-i18n="gv_l3">PAN Card Copy for all adults</li>
                         </ul>
                     </div>
                 </div>
@@ -214,10 +214,10 @@
                     </button>
                     <div class="doc-body">
                         <ul class="doc-list">
-                            <li>Sponsor's Passport First &amp; Last page copy</li>
-                            <li>Sponsor's Valid Visa Page / Emirates ID / Iqama</li>
-                            <li>Proof of Relationship (Marriage / Birth Certificate)</li>
-                            <li>Sponsor's Tenancy Contract / Address Proof</li>
+                            <li data-i18n="gv_l4">Sponsor's Passport First &amp; Last page copy</li>
+                            <li data-i18n="gv_l5">Sponsor's Valid Visa Page / Emirates ID / Iqama</li>
+                            <li data-i18n="gv_l6">Proof of Relationship (Marriage / Birth Certificate)</li>
+                            <li data-i18n="gv_l7">Sponsor's Tenancy Contract / Address Proof</li>
                         </ul>
                     </div>
                 </div>
@@ -242,9 +242,9 @@
                     </button>
                     <div class="doc-body">
                         <ul class="doc-list">
-                            <li>Water Bill / Telephone / Electricity Bill</li>
-                            <li>Aadhaar Card / e-Aadhaar</li>
-                            <li>Spouse's Passport copy (First and last page)</li>
+                            <li data-i18n="da_l1">Water Bill / Telephone / Electricity Bill</li>
+                            <li data-i18n="da_l2">Aadhaar Card / e-Aadhaar</li>
+                            <li data-i18n="da_l3">Spouse's Passport copy (First and last page)</li>
                         </ul>
                     </div>
                 </div>
@@ -254,9 +254,9 @@
                     </button>
                     <div class="doc-body">
                         <ul class="doc-list">
-                            <li>Birth Certificate issued by Municipal Authority</li>
-                            <li>10th Standard / Matriculation Certificate</li>
-                            <li>PAN Card issued by Income Tax Dept</li>
+                            <li data-i18n="da_l4">Birth Certificate issued by Municipal Authority</li>
+                            <li data-i18n="da_l5">10th Standard / Matriculation Certificate</li>
+                            <li data-i18n="da_l6">PAN Card issued by Income Tax Dept</li>
                         </ul>
                     </div>
                 </div>
@@ -309,7 +309,7 @@
                 <h4 data-i18n="f_touch">Connect With Us</h4>
                 <div class="f-contact-item">
                     <div class="f-contact-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
-                    <div class="f-contact-text"><strong data-i18n="f_office">Main Office</strong>445/9, First Floor, Mohideen Pallivasal Complex, Main Road, Kadayanallur – 627 751.</div>
+                    <div class="f-contact-text"><strong data-i18n="f_office">Main Office</strong><span data-i18n="f_address">445/9, First Floor, Mohideen Pallivasal Complex, Main Road, Kadayanallur – 627 751.</span></div>
                 </div>
                 <div class="f-contact-item">
                     <div class="f-contact-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.82 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1H3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
@@ -343,7 +343,7 @@
                 gv_h1: 'Visitor Documents Required', gv_h2: 'Sponsor / Host Documents',
                 gs_wa_btn: '💬 Get Free Visa Consultation',
                 da_sl: 'Official MEA Guide', da_st: 'Passport Document Advisor',
-                da_h1: 'Proof of Present Address (Any One)', da_h2: 'Proof of Date of Birth (Any One)'
+                da_h1: 'Proof of Present Address (Any One)', da_h2: 'Proof of Date of Birth (Any One)', fs_ph_from: 'e.g. Chennai (MAA)', fs_ph_to: 'e.g. Dubai (DXB)', fs_p1: '1 Adult', fs_p2: '2 Adults', fs_p3: '3 Adults', fs_p4: '4 Adults', fs_p5: 'Family (2A + Children)', fs_p6: 'Group (5+ Passengers)', fs_c1: 'Economy', fs_c2: 'Business', fs_c3: 'First Class', gv_l1: 'Original Passport Scanned Color Copy (Min 6 months validity)', gv_l2: 'Latest White Background Passport Size Photo', gv_l3: 'PAN Card Copy for all adults', gv_l4: "Sponsor's Passport First & Last page copy", gv_l5: "Sponsor's Valid Visa Page / Emirates ID / Iqama", gv_l6: 'Proof of Relationship (Marriage / Birth Certificate)', gv_l7: "Sponsor's Tenancy Contract / Address Proof", da_l1: 'Water Bill / Telephone / Electricity Bill', da_l2: 'Aadhaar Card / e-Aadhaar', da_l3: "Spouse's Passport copy (First and last page)", da_l4: 'Birth Certificate issued by Municipal Authority', da_l5: '10th Standard / Matriculation Certificate', da_l6: 'PAN Card issued by Income Tax Dept'
             },
             ta: {
                 svc_badge: '✈ வாட்ஸ்அப் மூலம் உடனடி கட்டண விவரம்',
@@ -359,7 +359,7 @@
                 gv_h1: 'பயணிக்க தேவையான ஆவணங்கள்', gv_h2: 'குடும்ப உறுப்பினர் / ஸ்பான்சர் ஆவணங்கள்',
                 gs_wa_btn: '💬 இலவச விசா ஆலோசனை பெற',
                 da_sl: 'MEA அதிகாரப்பூர்வ வழிகாட்டி', da_st: 'பாஸ்போர்ட் ஆவண வழிகாட்டி',
-                da_h1: 'தற்போதைய முகவரி சான்று (ஏதேனும் ஒன்று)', da_h2: 'பிறந்த தேதி சான்று (ஏதேனும் ஒன்று)'
+                da_h1: 'தற்போதைய முகவரி சான்று (ஏதேனும் ஒன்று)', da_h2: 'பிறந்த தேதி சான்று (ஏதேனும் ஒன்று)', fs_ph_from: 'உதா: சென்னை (MAA)', fs_ph_to: 'உதா: துபாய் (DXB)', fs_p1: '1 பெரியவர்', fs_p2: '2 பெரியவர்கள்', fs_p3: '3 பெரியவர்கள்', fs_p4: '4 பெரியவர்கள்', fs_p5: 'குடும்பம் (2 பெரியவர்கள் + குழந்தைகள்)', fs_p6: 'குரூப் (5+ பயணிகள்)', fs_c1: 'எகானமி (Economy)', fs_c2: 'பிசினஸ் (Business)', fs_c3: 'முதல் வகுப்பு (First Class)', gv_l1: 'ஒரிஜினல் பாஸ்போர்ட் ஸ்கேன் கலர் காப்பி (குறைந்தபட்சம் 6 மாத வாலிடிட்டி)', gv_l2: 'சமீபத்திய வெள்ளை நிற பின்புல புகைப்படம்', gv_l3: 'பான் கார்டு பெரியவர்களுக்கு', gv_l4: 'ஸ்பான்சரின் பாஸ்போர்ட் முதல் & கடைசிப் பக்க நகல்', gv_l5: 'ஸ்பான்சரின் செல்லுபடியாகும் விசா / Emirates ID / இகாமா நகல்', gv_l6: 'உறவுச் சான்று (திருமண / பிறப்புச் சான்றிதழ்)', gv_l7: 'ஸ்பான்சரின் வாடகை ஒப்பந்தம் / முகவரி சான்று', da_l1: 'தண்ணீர் தீர்வை / போன் ரசீது / மின் ரசீது', da_l2: 'ஆதார் கார்டு', da_l3: 'கணவன் / மனைவி பாஸ்போர்ட் முதல் & கடைசிப் பக்கம்', da_l4: 'பிறப்பு சான்றிதழ்', da_l5: '10 / +2 மதிப்பெண் சான்றிதழ்', da_l6: 'பான் கார்டு'
             }
         };
 

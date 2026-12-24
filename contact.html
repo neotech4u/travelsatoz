@@ -41,7 +41,7 @@
             <img src="assets/logo-mark.svg" alt="A to Z Travels Emblem" width="42" height="42">
             <div class="logo-text">
                 <div class="ln">A to Z Travels</div>
-                <div class="ls">Umrah &amp; Gulf Services</div>
+                <div class="ls" data-i18n="brand_tagline">Umrah &amp; Gulf Services</div>
             </div>
         </a>
         <div class="nav-right">
@@ -104,7 +104,7 @@
                         <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
                         <div class="info-text">
                             <h4 data-i18n="f_office">Main Office</h4>
-                            <p>445/9, First Floor, Mohideen Pallivasal Complex, Main Road, Kadayanallur – 627 751.</p>
+                            <p data-i18n="f_address">445/9, First Floor, Mohideen Pallivasal Complex, Main Road, Kadayanallur – 627 751.</p>
                             <a href="https://www.google.com/maps/place/A+To+Z+Tours+%26+Travels/@9.0856378,77.3468857,18.5z/data=!4m6!3m5!1s0x3b0685831847d6cb:0x4f48ab47c761e071!8m2!3d9.0856019!4d77.347612!16s%2Fg%2F11nry661wp" target="_blank" rel="noopener noreferrer" class="btn-directions">
                                 <svg viewBox="0 0 24 24"><path d="M21.71 11.29l-9-9c-.39-.39-1.02-.39-1.41 0l-9 9c-.39.39-.39 1.02 0 1.41l9 9c.39.39 1.02.39 1.41 0l9-9c.39-.38.39-1.01 0-1.41zM14 14.5V12h-4v3H8v-4c0-.55.45-1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>
                                 <span data-i18n="co_directions">Get Directions</span>
@@ -138,27 +138,27 @@
                     <form id="whatsappForm" onsubmit="event.preventDefault(); sendWhatsApp();">
                         <div class="form-group">
                             <label for="cust_name" data-i18n="co_name">Your Name</label>
-                            <input type="text" id="cust_name" class="form-control" placeholder="Enter your full name" required>
+                            <input type="text" id="cust_name" class="form-control" placeholder="Enter your full name" data-i18n-placeholder="co_ph_name" required>
                         </div>
                         <div class="form-group">
                             <label for="cust_phone" data-i18n="co_phone_lbl">Phone Number</label>
-                            <input type="tel" id="cust_phone" class="form-control" placeholder="e.g. 98765 43210" required>
+                            <input type="tel" id="cust_phone" class="form-control" placeholder="e.g. 98765 43210" data-i18n-placeholder="co_ph_phone" required>
                         </div>
                         <div class="form-group">
                             <label for="cust_service" data-i18n="co_service">Service Interested In</label>
                             <select id="cust_service" class="form-control">
-                                <option value="Hajj & Umrah Packages">Hajj &amp; Umrah Packages</option>
-                                <option value="Air Ticket Booking">Air Ticket Booking</option>
-                                <option value="Gulf Visit Visas">Gulf Visit Visas</option>
-                                <option value="Passport Services">Passport Services</option>
-                                <option value="e-Services (Certificates)">e-Services (Certificates)</option>
-                                <option value="Social Media Marketing">Social Media Marketing</option>
-                                <option value="Other Enquiry">Other Enquiry</option>
+                                <option value="Hajj & Umrah Packages" data-i18n="co_opt1">Hajj &amp; Umrah Packages</option>
+                                <option value="Air Ticket Booking" data-i18n="co_opt2">Air Ticket Booking</option>
+                                <option value="Gulf Visit Visas" data-i18n="co_opt3">Gulf Visit Visas</option>
+                                <option value="Passport Services" data-i18n="co_opt4">Passport Services</option>
+                                <option value="e-Services (Certificates)" data-i18n="co_opt5">e-Services (Certificates)</option>
+                                <option value="Social Media Marketing" data-i18n="co_opt6">Social Media Marketing</option>
+                                <option value="Other Enquiry" data-i18n="co_opt7">Other Enquiry</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label for="cust_msg" data-i18n="co_msg">Message</label>
-                            <textarea id="cust_msg" class="form-control" rows="4" placeholder="How can we help you?"></textarea>
+                            <textarea id="cust_msg" class="form-control" rows="4" placeholder="How can we help you?" data-i18n-placeholder="co_ph_msg"></textarea>
                         </div>
                         <button type="submit" class="btn-submit">
                             <svg style="width:20px; height:20px; fill:currentColor;" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.891-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332 11.891-11.891 11.891-2.015 0-3.991-.51-5.747-1.474l-6.247 1.692zm6.75-4.414c1.554.921 3.03 1.385 4.603 1.385 5.481 0 9.941-4.459 9.941-9.941 0-2.648-1.031-5.143-2.906-7.018-1.875-1.875-4.37-2.906-7.035-2.906-5.481 0-9.941 4.459-9.941 9.941 0 1.847.51 3.528 1.474 4.864l-.97 3.543 3.734-.928zm11.367-7.38c-.066-.109-.241-.175-.506-.307-.264-.132-1.562-.77-1.804-.858-.241-.088-.418-.132-.594.132-.176.265-.682.858-.836 1.034-.154.176-.308.198-.573.066-.264-.132-1.117-.412-2.126-1.313-.785-.7-1.314-1.564-1.468-1.828-.154-.264-.016-.407.117-.539.12-.12.264-.308.396-.462.132-.154.176-.264.264-.44.088-.176.044-.33-.022-.462-.066-.132-.594-1.431-.814-1.963-.214-.517-.433-.448-.594-.456-.153-.008-.33-.008-.506-.008-.176 0-.462.066-.704.33-.242.264-.924.903-.924 2.199 0 1.296.946 2.552 1.078 2.728.132.176 1.861 2.842 4.508 3.986.63.27 1.12.432 1.503.553.633.201 1.21.172 1.665.105.508-.074 1.562-.638 1.782-1.254.22-.616.22-1.144.154-1.254z"/></svg>
@@ -225,7 +225,7 @@
                 <h4 data-i18n="f_touch">Connect With Us</h4>
                 <div class="f-contact-item">
                     <div class="f-contact-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
-                    <div class="f-contact-text"><strong data-i18n="f_office">Main Office</strong>445/9, First Floor, Mohideen Pallivasal Complex, Main Road, Kadayanallur – 627 751.</div>
+                    <div class="f-contact-text"><strong data-i18n="f_office">Main Office</strong><span data-i18n="f_address">445/9, First Floor, Mohideen Pallivasal Complex, Main Road, Kadayanallur – 627 751.</span></div>
                 </div>
                 <div class="f-contact-item">
                     <div class="f-contact-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.82 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1H3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
@@ -249,13 +249,13 @@
                 co_hsub: 'Visit our Kadayanallur office or message us directly on WhatsApp for quick travel support.',
                 co_directions: 'Get Directions', co_sunday: 'Sunday: Closed',
                 co_name: 'Your Name', co_phone_lbl: 'Phone Number', co_service: 'Service Interested In',
-                co_msg: 'Message', co_btn: 'Send WhatsApp Inquiry', co_map_btn: 'Open in Google Maps →'
+                co_msg: 'Message', co_btn: 'Send WhatsApp Inquiry', co_map_btn: 'Open in Google Maps →', co_ph_name: 'Enter your full name', co_ph_phone: 'e.g. 98765 43210', co_ph_msg: 'How can we help you?', co_opt1: 'Hajj & Umrah Packages', co_opt2: 'Air Ticket Booking', co_opt3: 'Gulf Visit Visas', co_opt4: 'Passport Services', co_opt5: 'e-Services (Certificates)', co_opt6: 'Social Media Marketing', co_opt7: 'Other Enquiry'
             },
             ta: {
                 co_hsub: 'நேரடியாக எமது அலுவலகத்திற்கு வரலாம் அல்லது வாட்ஸ்அப் மூலம் எங்களைத் தொடர்பு கொள்ளலாம்.',
                 co_directions: 'திசைகளைப் பெறுக', co_sunday: 'ஞாயிறு: விடுமுறை',
                 co_name: 'உங்கள் பெயர்', co_phone_lbl: 'தொலைபேசி எண்', co_service: 'தேவைப்படும் சேவை',
-                co_msg: 'தகவல்', co_btn: 'வாட்ஸ்அப்பில் விசாரிக்க', co_map_btn: 'Google Maps-இல் திறக்க →'
+                co_msg: 'தகவல்', co_btn: 'வாட்ஸ்அப்பில் விசாரிக்க', co_map_btn: 'Google Maps-இல் திறக்க →', co_ph_name: 'உங்கள் முழு பெயர்', co_ph_phone: 'உதா: 98765 43210', co_ph_msg: 'உங்களுக்கு தேவையான சேவை', co_opt1: 'ஹஜ் & உம்ரா பேக்கேஜ்', co_opt2: 'விமான டிக்கெட்', co_opt3: 'விசா', co_opt4: 'பாஸ்போர்ட் சேவை', co_opt5: 'இ-சேவை (சர்ட்டிபிகேட்)', co_opt6: 'சமூக வலைதள சேவைகள்', co_opt7: 'இதர'
             }
         };
 

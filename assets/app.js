@@ -9,6 +9,8 @@
         en: {
             top_address: '📍 Main Road, Kadayanallur – 627 751',
             nav_home: 'Home',
+            brand_tagline: 'Umrah & Gulf Services',
+            f_address: '445/9, First Floor, Mohideen Pallivasal Complex, Main Road, Kadayanallur – 627 751.',
             nav_hajj: 'Hajj & Umrah',
             nav_services: 'Flights & Visas',
             nav_about: 'About',
@@ -38,18 +40,20 @@
         ta: {
             top_address: '📍 மெயின் ரோடு, கடையநல்லூர் – 627 751',
             nav_home: 'முகப்பு',
+            brand_tagline: 'உம்ரா & வெளிநாடு சேவைகள்',
+            f_address: '445/9, முதல் தளம், முகைதீன் பள்ளிவாசல் காம்ப்ளக்ஸ், மெயின் ரோடு, கடையநல்லூர் – 627751',
             nav_hajj: 'ஹஜ் & உம்ரா',
             nav_services: 'விமானம் & விசா',
             nav_about: 'எங்களைப் பற்றி',
             nav_more: 'மேலும் சேவைகள்',
-            nav_eservices: 'மின் சேவைகள்',
+            nav_eservices: 'இ-சேவைகள்',
             nav_eservices_sub: 'அரசு சான்றிதழ்கள்',
             nav_social: 'சமூக ஊடகம்',
             nav_social_sub: 'டிஜிட்டல் மார்க்கெட்டிங்',
             nav_contact: 'தொடர்பு கொள்ள',
             m_travel: 'பயணம் & புனித யாத்திரை',
             m_local: 'உள்ளூர் டிஜிட்டல் சேவைகள்',
-            f_desc: '2021 முதல் கடையநல்லூரில் நம்பகமான வளைகுடா விமான டிக்கெட், ஹஜ் & உம்ரா, விசிட் விசா மற்றும் மின்-சேவைகள்.',
+            f_desc: '2021 முதல் கடையநல்லூரில் நம்பகமான வளைகுடா விமான டிக்கெட், ஹஜ் & உம்ரா, விசிட் விசா மற்றும் இ-சேவைகள்.',
             f_travel: 'பயணச் சேவைகள்',
             f_company: 'பக்கங்கள்',
             f_touch: 'தொடர்பு கொள்ள',
@@ -80,6 +84,12 @@
                 el.textContent = dict[key];
             }
         });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                el.setAttribute('placeholder', dict[key]);
+            }
+        });
         document.documentElement.lang = lang;
         document.body.classList.toggle('lang-ta', lang === 'ta');
         document.body.classList.toggle('lang-en', lang === 'en');
@@ -88,6 +98,9 @@
             btn.classList.toggle('active', isTarget);
             btn.setAttribute('aria-pressed', String(isTarget));
         });
+        if (typeof window.onLanguageChange === 'function') {
+            window.onLanguageChange(lang);
+        }
         try { localStorage.setItem('preferredLang', lang); } catch (e) {}
     };
 
