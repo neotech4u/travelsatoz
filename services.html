@@ -95,18 +95,55 @@
             <div class="hero-sub-inner">
                 <div class="badge" data-i18n="svc_badge">✈ Instant WhatsApp Fare Quote</div>
                 <h1 class="h1"><span class="hl" data-i18n="svc_h1">Request Your Global</span> <span data-i18n="svc_h1_b">Flight Quote</span></h1>
-                <form class="flight-search-box" onsubmit="event.preventDefault(); searchFlights();">
+                <div class="trip-toggle-wrap">
+                    <div class="trip-toggle" role="group" aria-label="Trip type">
+                        <button type="button" class="trip-btn active" id="trip-round" onclick="setTripType('Round-Trip')" data-i18n="fs_round">Round-Trip</button>
+                        <button type="button" class="trip-btn" id="trip-one" onclick="setTripType('One-Way')" data-i18n="fs_oneway">One-Way</button>
+                    </div>
+                </div>
+                <datalist id="airports">
+                    <option value="Chennai (MAA)"></option>
+                    <option value="Trichy (TRZ)"></option>
+                    <option value="Madurai (MDU)"></option>
+                    <option value="Coimbatore (CJB)"></option>
+                    <option value="Kochi (COK)"></option>
+                    <option value="Dubai (DXB)"></option>
+                    <option value="Abu Dhabi (AUH)"></option>
+                    <option value="Sharjah (SHJ)"></option>
+                    <option value="Jeddah (JED)"></option>
+                    <option value="Madinah (MED)"></option>
+                    <option value="Riyadh (RUH)"></option>
+                    <option value="Doha (DOH)"></option>
+                    <option value="Kuwait (KWI)"></option>
+                    <option value="Muscat (MCT)"></option>
+                </datalist>
+                <form class="flight-search-box v2" onsubmit="event.preventDefault(); searchFlights();">
                     <div class="search-group">
                         <label for="f_from" data-i18n="fs_from">From</label>
-                        <input type="text" id="f_from" class="search-input" placeholder="e.g. Chennai (MAA)" required>
+                        <input type="text" id="f_from" list="airports" class="search-input" placeholder="e.g. Chennai (MAA)" required>
                     </div>
                     <div class="search-group">
                         <label for="f_to" data-i18n="fs_to">To</label>
-                        <input type="text" id="f_to" class="search-input" placeholder="e.g. Dubai (DXB)" required>
+                        <input type="text" id="f_to" list="airports" class="search-input" placeholder="e.g. Dubai (DXB)" required>
                     </div>
                     <div class="search-group">
-                        <label for="f_date" data-i18n="fs_date">Travel Date</label>
+                        <label for="f_date" data-i18n="fs_date">Departure Date</label>
                         <input type="date" id="f_date" class="search-input" required>
+                    </div>
+                    <div class="search-group" id="return-group">
+                        <label for="f_return" data-i18n="fs_return">Return Date</label>
+                        <input type="date" id="f_return" class="search-input">
+                    </div>
+                    <div class="search-group">
+                        <label for="f_pax" data-i18n="fs_pax">Passengers</label>
+                        <select id="f_pax" class="search-input">
+                            <option value="1 Adult">1 Adult</option>
+                            <option value="2 Adults">2 Adults</option>
+                            <option value="3 Adults">3 Adults</option>
+                            <option value="4 Adults">4 Adults</option>
+                            <option value="Family (2A + Children)">Family (2A + Children)</option>
+                            <option value="Group (5+ Passengers)">Group (5+ Passengers)</option>
+                        </select>
                     </div>
                     <div class="search-group">
                         <label for="f_class" data-i18n="fs_class">Class</label>
@@ -116,8 +153,11 @@
                             <option>First Class</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn-search" data-i18n="fs_btn">Get Quote on WhatsApp</button>
+                    <div class="search-group" style="grid-column: 1 / -1;">
+                        <button type="submit" class="btn-search" data-i18n="fs_btn">💬 Get Quote on WhatsApp</button>
+                    </div>
                 </form>
+                <p class="fs-hint" data-i18n="fs_hint">Opens WhatsApp with your trip details so our desk can reply with live airline fares (no online payment required).</p>
             </div>
         </section>
 
@@ -292,7 +332,7 @@
             en: {
                 svc_badge: '✈ Instant WhatsApp Fare Quote',
                 svc_h1: 'Request Your Global', svc_h1_b: 'Flight Quote',
-                fs_from: 'From', fs_to: 'To', fs_date: 'Travel Date', fs_class: 'Class', fs_btn: 'Get Quote on WhatsApp',
+                fs_round: 'Round-Trip', fs_oneway: 'One-Way', fs_from: 'From', fs_to: 'To', fs_date: 'Departure Date', fs_return: 'Return Date', fs_pax: 'Passengers', fs_class: 'Class', fs_btn: '💬 Get Quote on WhatsApp', fs_hint: 'Opens WhatsApp with your trip details so our desk can reply with live airline fares (no online payment required).',
                 svc_sl_td: 'Ticketing & Documentation', svc_st_td: 'Professional Air Travel Solutions',
                 air_t: '✈ Air Ticket Booking', air_d: 'Competitive air ticket prices for Gulf and domestic travel from Kadayanallur. Same-day WhatsApp issuance.',
                 air_f1: 'Fare Comparison & Best Rates', air_f2: 'Passport Name Verification',
@@ -308,7 +348,7 @@
             ta: {
                 svc_badge: '✈ வாட்ஸ்அப் மூலம் உடனடி கட்டண விவரம்',
                 svc_h1: 'விமான டிக்கெட்', svc_h1_b: 'கட்டணம் அறிக',
-                fs_from: 'புறப்படும் இடம்', fs_to: 'சேருமிடம்', fs_date: 'பயணத் தேதி', fs_class: 'வகுப்பு', fs_btn: 'வாட்ஸ்அப்பில் கேட்க',
+                fs_round: 'இருவழிப் பயணம்', fs_oneway: 'ஒருவழிப் பயணம்', fs_from: 'புறப்படும் இடம்', fs_to: 'சேருமிடம்', fs_date: 'புறப்படும் தேதி', fs_return: 'திரும்பும் தேதி', fs_pax: 'பயணிகள்', fs_class: 'வகுப்பு', fs_btn: '💬 வாட்ஸ்அப்பில் கட்டணம் கேட்க', fs_hint: 'உங்கள் பயண விவரங்களுடன் வாட்ஸ்அப் திறக்கும் — நேரடி விமானக் கட்டணங்களை உடனே அனுப்புவோம்.',
                 svc_sl_td: 'டிக்கெட் & ஆவணங்கள்', svc_st_td: 'சிறந்த விமானப் பயணத் தீர்வுகள்',
                 air_t: '✈ விமான டிக்கெட் முன்பதிவு', air_d: 'கடையநல்லூரிலிருந்து வளைகுடா மற்றும் உள்நாட்டு பயணங்களுக்கு குறைந்த விலையில் டிக்கெட் முன்பதிவு.',
                 air_f1: 'கட்டண ஒப்பீடு & சிறந்த விலை', air_f2: 'பாஸ்போர்ட் பெயர் சரிபார்ப்பு',
@@ -323,16 +363,49 @@
             }
         };
 
+        let currentTripType = 'Round-Trip';
+        function setTripType(type) {
+            currentTripType = type;
+            document.getElementById('trip-round').classList.toggle('active', type === 'Round-Trip');
+            document.getElementById('trip-one').classList.toggle('active', type === 'One-Way');
+            const retGroup = document.getElementById('return-group');
+            retGroup.classList.toggle('return-hidden', type === 'One-Way');
+            if (type === 'One-Way') document.getElementById('f_return').value = '';
+        }
+
+        (function initFlightDates() {
+            const today = new Date().toISOString().split('T')[0];
+            const dep = document.getElementById('f_date');
+            const ret = document.getElementById('f_return');
+            if (dep) {
+                dep.min = today;
+                dep.addEventListener('change', () => {
+                    if (ret) {
+                        ret.min = dep.value || today;
+                        if (ret.value && ret.value < dep.value) ret.value = dep.value;
+                    }
+                });
+            }
+            if (ret) ret.min = today;
+        })();
+
         function searchFlights() {
             const from = document.getElementById('f_from').value.trim();
             const to = document.getElementById('f_to').value.trim();
             const date = document.getElementById('f_date').value;
+            const retDate = document.getElementById('f_return').value;
+            const pax = document.getElementById('f_pax').value;
             const flightClass = document.getElementById('f_class').value;
             if (!from || !to || !date) {
-                alert('Please fill in Origin, Destination, and Travel Date.');
+                alert('Please fill in Origin, Destination, and Departure Date.');
                 return;
             }
-            const rawMsg = `*A to Z Travels - Flight Quote Request*\n\n*From:* ${from}\n*To:* ${to}\n*Date:* ${date}\n*Class:* ${flightClass}\n\nPlease share the best available fare.`;
+            if (currentTripType === 'Round-Trip' && retDate && retDate < date) {
+                alert('Return date must be on or after the departure date.');
+                return;
+            }
+            const retLine = currentTripType === 'Round-Trip' && retDate ? `\n*Return:* ${retDate}` : '';
+            const rawMsg = `*A to Z Travels - Flight Quote Request*\n\n*Trip:* ${currentTripType}\n*From:* ${from}\n*To:* ${to}\n*Departure:* ${date}${retLine}\n*Passengers:* ${pax}\n*Class:* ${flightClass}\n\nPlease share the best available fare.`;
             window.open(`https://wa.me/918973109844?text=${encodeURIComponent(rawMsg)}`, '_blank', 'noopener');
         }
     </script>

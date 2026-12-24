@@ -774,3 +774,94 @@ section { padding: 76px 5%; position: relative; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ==========================================================================
+   PHASE 3 — CONVERSION ENGINE COMPONENTS
+   Comparison table, Inclusions/Exclusions, Flight Quote v2, Trust & Reviews
+   ========================================================================== */
+.comp-sec { background: var(--bg-dark); }
+.comp-scroll-hint { display: none; font-size: 11.5px; color: var(--text-muted); text-align: center; margin-bottom: 10px; }
+.comp-table-wrap {
+    max-width: 1160px; margin: 0 auto; overflow-x: auto;
+    border: 1px solid var(--glass-border-strong); border-radius: var(--radius-lg);
+    background: rgba(13, 27, 46, 0.55); box-shadow: var(--shadow-lg);
+    -webkit-overflow-scrolling: touch;
+}
+.comp-table { width: 100%; border-collapse: collapse; min-width: 680px; text-align: left; }
+.comp-table th, .comp-table td { padding: 15px 18px; border-bottom: 1px solid rgba(201, 168, 76, 0.14); font-size: 13.5px; vertical-align: top; }
+.comp-table thead th {
+    background: rgba(201, 168, 76, 0.12); color: var(--gold-light);
+    font-family: var(--font-display); font-size: 16px; font-weight: 700;
+    border-bottom: 2px solid rgba(201, 168, 76, 0.35);
+}
+.comp-table thead th.col-feat { background: rgba(201, 168, 76, 0.2); }
+.comp-table tbody th { color: var(--text-primary); font-weight: 700; width: 24%; background: rgba(7, 14, 26, 0.38); }
+.comp-table tbody td { color: var(--text-soft); }
+.comp-table tbody td.col-feat { background: rgba(201, 168, 76, 0.05); }
+.comp-table tbody tr:last-child th, .comp-table tbody tr:last-child td { border-bottom: none; }
+.comp-note { max-width: 1160px; margin: 14px auto 0; font-size: 12.5px; color: var(--text-muted); text-align: center; }
+
+.incl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px; max-width: 1160px; margin: 38px auto 0; }
+.incl-card { background: rgba(13, 27, 46, 0.65); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 26px 24px; }
+.incl-card.incl-yes { border-top: 3px solid #22C55E; }
+.incl-card.incl-no { border-top: 3px solid #F59E0B; }
+.incl-card.incl-policy { border-top: 3px solid var(--primary-gold); }
+.incl-card h3 { font-family: var(--font-display); color: var(--primary-gold); font-size: 19px; margin-bottom: 14px; }
+.incl-list li { display: flex; gap: 9px; font-size: 13.5px; color: var(--text-soft); padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); line-height: 1.55; }
+.incl-list li:last-child { border-bottom: none; }
+.incl-mark-yes { color: #4ADE80; font-weight: 800; flex-shrink: 0; }
+.incl-mark-no { color: #FBBF24; font-weight: 800; flex-shrink: 0; }
+.incl-mark-info { color: var(--primary-gold); font-weight: 800; flex-shrink: 0; }
+
+.faq-sec { background: var(--bg-accent); border-top: 1px solid var(--glass-border); }
+.faq-note { text-align: center; margin-top: 26px; font-size: 13.5px; color: var(--text-muted); }
+.faq-note a { color: var(--gold-light); font-weight: 700; text-decoration: underline; }
+
+/* Trust Pillars & Verified Google Reviews Card */
+.trust-pillars-sec { background: linear-gradient(180deg, rgba(6, 26, 18, 0.45), rgba(7, 14, 26, 0.96)); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+.trust-pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; max-width: 1160px; margin: 0 auto; }
+.tp-card { background: rgba(13, 27, 46, 0.65); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: 26px 22px; transition: border-color 0.25s, transform 0.25s; }
+.tp-card:hover { border-color: var(--primary-gold); transform: translateY(-3px); }
+.tp-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+.tp-card h3 { font-family: var(--font-display); font-size: 18px; color: var(--primary-gold); margin-bottom: 8px; }
+.tp-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; }
+
+.review-cta-card {
+    max-width: 960px; margin: 40px auto 0;
+    background: linear-gradient(135deg, rgba(201, 168, 76, 0.12), rgba(13, 27, 46, 0.92));
+    border: 1px solid var(--glass-border-strong);
+    border-radius: var(--radius-lg); padding: 32px 30px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+}
+.review-cta-copy { flex: 1 1 320px; }
+.review-cta-copy h3 { font-family: var(--font-display); font-size: 23px; color: var(--gold-light); margin-bottom: 6px; }
+.review-cta-copy p { font-size: 14px; color: var(--text-soft); line-height: 1.65; }
+.review-cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Flight Quote v2 (One-Way / Round-Trip + Return Date + Passengers) */
+.trip-toggle-wrap { max-width: 1080px; margin: 22px auto 0; display: flex; justify-content: center; }
+.trip-toggle {
+    display: inline-flex; background: rgba(7, 14, 26, 0.72);
+    border: 1px solid var(--glass-border-strong); border-radius: 999px; padding: 4px; gap: 4px;
+}
+.trip-btn {
+    padding: 7px 18px; border-radius: 999px; border: none; background: transparent;
+    color: var(--text-soft); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.trip-btn.active { background: var(--primary-gold); color: var(--bg-dark); }
+.flight-search-box.v2 { grid-template-columns: repeat(3, 1fr); margin-top: 14px; max-width: 1080px; }
+.flight-search-box.v2 .btn-search { width: 100%; }
+.return-hidden { display: none; }
+.fs-hint { margin-top: 12px; font-size: 12px; color: var(--text-soft); }
+
+@media (max-width: 900px) {
+    .flight-search-box.v2 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+    .comp-scroll-hint { display: block; }
+    .flight-search-box.v2 { grid-template-columns: 1fr; }
+    .review-cta-card { padding: 24px 20px; text-align: center; justify-content: center; }
+    .review-cta-actions { justify-content: center; }
+}
+
