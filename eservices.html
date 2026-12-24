@@ -4,440 +4,281 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>e-Services | A to Z Travels Kadayanallur</title>
-    <style>
-        /* Base & Variables */
-        :root {
-            --primary-gold: #C9A84C;
-            --dark-gold: #8B6914;
-            --bg-dark: #070E1A;
-            --bg-accent: #0D1B2E;
-            --text-gray: #8A9BB0;
-            --whatsapp-green: #25D366;
-            --glass: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(201, 168, 76, 0.2);
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-dark); color: #fff; line-height: 1.6; overflow-x: hidden; }
-        a { text-decoration: none; transition: 0.3s; }
-        ul { list-style: none; }
-
-        /* --- TAMIL FONT SIZE --- */
-        body.lang-ta { font-size: 15px; }
-        body.lang-ta .h1 { font-size: clamp(24px, 4vw, 44px); line-height: 1.35; }
-        body.lang-ta .nav-links a, body.lang-ta .mobile-menu a { font-size: 11px; }
-
-        /* Top Bar */
-        .top-bar { background: var(--dark-gold); padding: 8px 5%; font-size: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; position: relative; z-index: 1001; }
-        .top-bar a { color: #fff; margin-left: 15px; }
-
-        /* Navigation */
-        .nav { background: rgba(7, 14, 26, 0.98); padding: 10px 5%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--glass-border); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
-        
-        /* LOGO SIZE FIX */
-        .logo { display: flex; align-items: center; gap: 12px; min-width: 200px; flex-shrink: 0; }
-        .logo img { height: 38px !important; width: auto; object-fit: contain; display: block; }
-        .logo-text .ln { font-family: Georgia, serif; font-size: 16px; font-weight: 700; color: var(--primary-gold); line-height: 1.1; }
-        .logo-text .ls { font-size: 8px; text-transform: uppercase; color: var(--text-gray); letter-spacing: 1px; }
-
-        .nav-right { display: flex; align-items: center; gap: 20px; }
-        .nav-links { display: flex; gap: 14px; align-items: center; }
-        .nav-links a { color: rgba(255, 255, 255, 0.85); font-size: 11.5px; font-weight: 600; white-space: nowrap; transition: 0.3s; text-transform: uppercase; letter-spacing: 0.3px; }
-        .nav-links a:hover, .nav-links a.active { color: var(--primary-gold); }
-
-        .menu-toggle { display: none; background: transparent; border: none; cursor: pointer; padding: 5px; z-index: 1002; outline: none; }
-        .menu-toggle span { display: block; width: 22px; height: 2px; background: #fff; margin: 4px 0; transition: 0.3s; }
-
-        .mobile-menu { display: none; position: fixed; top: 0; right: 0; width: 280px; height: 100vh; background: var(--bg-dark); box-shadow: -10px 0 30px rgba(0,0,0,0.5); padding: 80px 25px; flex-direction: column; gap: 15px; z-index: 1001; }
-        .mobile-menu.active { display: flex; }
-        .mobile-menu a { color: #fff; font-size: 15px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px; }
-
-        .lang-switch { display: flex; background: rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 2px; border: 1px solid var(--glass-border); }
-        .lang-btn { padding: 3px 10px; border-radius: 18px; font-size: 10px; cursor: pointer; border: none; background: transparent; color: #fff; font-weight: 600; }
-        .lang-btn.active { background: var(--primary-gold); color: var(--bg-dark); }
-
-        /* --- HERO SECTION --- */
-        .hero { min-height: 40vh; width: 100%; display: flex; align-items: center; background: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&q=80') no-repeat center center; background-size: cover; position: relative; }
-        .hero-blur-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(7,14,26,0.92), rgba(7,14,26,0.7)); backdrop-filter: blur(3px); z-index: 2; }
-        .hero-container { width: 100%; max-width: 1200px; padding: 0 5%; position: relative; z-index: 10; text-align: center; }
-        .h1 { font-family: Georgia, serif; font-size: clamp(32px, 5vw, 62px); line-height: 1.1; color: #fff; }
-        .h1 span { color: var(--primary-gold); font-style: italic; }
-        .hsub { color: var(--text-gray); font-weight: 600; margin-top: 15px; font-size: 18px; letter-spacing: 0.5px; }
-
-        /* --- CONTENT SECTION --- */
-        section { padding: 60px 5%; }
-        .section-header { text-align: center; margin-bottom: 50px; }
-        .section-header .sl { color: var(--primary-gold); text-transform: uppercase; letter-spacing: 4px; font-size: 11px; margin-bottom: 10px; display: block; font-weight: 800; }
-        .section-header .st { font-family: Georgia, serif; font-size: clamp(24px, 3.5vw, 40px); color: #fff; }
-
-        /* EFFECTIVE GRID LAYOUT */
-        .es-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; max-width: 1400px; margin: 0 auto; }
-        .es-card { background: var(--bg-accent); border: 1px solid var(--glass-border); border-radius: 12px; padding: 0; transition: 0.3s; position: relative; display: flex; flex-direction: column; overflow: hidden; }
-        .es-card:hover { border-color: var(--primary-gold); transform: translateY(-5px); background: #11233d; }
-        
-        /* CARD HEADER STYLE */
-        .es-card-head { padding: 25px 30px; background: rgba(201, 168, 76, 0.05); border-bottom: 1px solid rgba(201, 168, 76, 0.1); display: flex; align-items: center; gap: 15px; }
-        .es-card-head .icon { font-size: 32px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3)); }
-        .es-card-head h3 { font-family: Georgia, serif; color: var(--primary-gold); font-size: 20px; line-height: 1.2; }
-        
-        /* CLEAN LIST STYLE */
-        .svc-list { padding: 25px 30px; }
-        .svc-list li { color: rgba(255,255,255,0.85); font-size: 14.5px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.03); position: relative; padding-left: 15px; }
-        .svc-list li::before { content: '•'; position: absolute; left: 0; color: var(--primary-gold); font-weight: 900; }
-        .svc-list li:last-child { border: none; margin-bottom: 0; }
-
-        /* Trust Strip */
-        .trust-strip { background: linear-gradient(to right, #0a1626, #070e1a); padding: 50px 5%; text-align: center; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); margin: 40px 0; }
-        .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; }
-        .trust-item h4 { color: var(--primary-gold); font-size: 18px; font-family: Georgia, serif; margin-bottom: 8px; }
-        .trust-item p { font-size: 13px; color: var(--text-gray); }
-
-        .btn-wa-pulse { background: var(--whatsapp-green); color: white; padding: 16px 36px; border-radius: 50px; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 12px; text-transform: uppercase; letter-spacing: 1.5px; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); animation: btnPulse 2s infinite; cursor: pointer; border: none; }
-        @keyframes btnPulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
-
-        /* --- FOOTER --- */
-        .footer { background: #040a14; border-top: 1px solid var(--glass-border); padding: 80px 5% 40px; }
-        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 60px; }
-        .f-logo-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
-        .f-logo-wrap img { height: 32px; }
-        .f-logo-text { font-family: Georgia, serif; font-size: 22px; color: var(--primary-gold); font-weight: 700; }
-        .f-desc { font-size: 13px; color: var(--text-gray); max-width: 320px; line-height: 1.7; }
-        .f-socials { display: flex; gap: 12px; margin-top: 20px; }
-        .f-social-btn { width: 40px; height: 40px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
-        .f-social-btn svg { width: 18px; height: 18px; fill: var(--text-gray); }
-        .f-social-btn:hover { background: var(--primary-gold); }
-        .footer h4 { color: var(--primary-gold); margin-bottom: 25px; font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; font-family: Georgia, serif; }
-        .f-list li { margin-bottom: 10px; font-size: 13.5px; color: var(--text-gray); }
-
-        /* Floating WhatsApp */
-        .floating-wa { position: fixed; bottom: 30px; right: 30px; background: var(--whatsapp-green); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(0,0,0,0.4); z-index: 9999; animation: pulse 2s infinite; }
-        .floating-wa svg { width: 32px; height: 32px; fill: white; }
-
-        /* RESPONSIVE */
-        @media (max-width: 1024px) {
-            .nav-links { display: none !important; }
-            .menu-toggle { display: block !important; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-        }
-        @media (min-width: 1025px) {
-            .nav-links { display: flex !important; }
-            .menu-toggle { display: none !important; }
-            .mobile-menu { display: none !important; }
-        }
-        @media (max-width: 768px) {
-            .hero-container { text-align: center; }
-            .footer-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+    <meta name="description" content="Tamil Nadu government e-services in Kadayanallur: Revenue certificates, Smart Card/Ration Card, Aadhaar, PAN, Voter ID, college admissions &amp; utility payments.">
+    <link rel="canonical" href="https://travelsatoz.in/eservices.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="A to Z Travels &amp; Umrah Service">
+    <meta property="og:title" content="e-Services | A to Z Travels Kadayanallur">
+    <meta property="og:description" content="Trusted digital documentation, TN e-District certificates, and educational support in Kadayanallur since 2021.">
+    <meta property="og:url" content="https://travelsatoz.in/eservices.html">
+    <meta property="og:image" content="https://travelsatoz.in/assets/og-makkah.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="alternate icon" type="image/jpeg" href="logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body class="a2z">
+<body class="lang-en">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Floating WhatsApp -->
-    <a href="https://wa.me/918973109844" class="floating-wa" target="_blank" aria-label="Chat on WhatsApp">
-        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.891-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332 11.891-11.891 11.891-2.015 0-3.991-.51-5.747-1.474l-6.247 1.692zm6.75-4.414c1.554.921 3.03 1.385 4.603 1.385 5.481 0 9.941-4.459 9.941-9.941 0-2.648-1.031-5.143-2.906-7.018-1.875-1.875-4.37-2.906-7.035-2.906-5.481 0-9.941 4.459-9.941 9.941 0 1.847.51 3.528 1.474 4.864l-.97 3.543 3.734-.928zm11.367-7.38c-.066-.109-.241-.175-.506-.307-.264-.132-1.562-.77-1.804-.858-.241-.088-.418-.132-.594.132-.176.265-.682.858-.836 1.034-.154.176-.308.198-.573.066-.264-.132-1.117-.412-2.126-1.313-.785-.7-1.314-1.564-1.468-1.828-.154-.264-.016-.407.117-.539.12-.12.264-.308.396-.462.132-.154.176-.264.264-.44.088-.176.044-.33-.022-.462-.066-.132-.594-1.431-.814-1.963-.214-.517-.433-.448-.594-.456-.153-.008-.33-.008-.506-.008-.176 0-.462.066-.704.33-.242.264-.924.903-.924 2.199 0 1.296.946 2.552 1.078 2.728.132.176 1.861 2.842 4.508 3.986.63.27 1.12.432 1.503.553.633.201 1.21.172 1.665.105.508-.074 1.562-.638 1.782-1.254.22-.616.22-1.144.154-1.254z"/></svg>
+    <a href="https://wa.me/918973109844" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.891-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332 11.891-11.891 11.891-2.015 0-3.991-.51-5.747-1.474l-6.247 1.692zm6.75-4.414c1.554.921 3.03 1.385 4.603 1.385 5.481 0 9.941-4.459 9.941-9.941 0-2.648-1.031-5.143-2.906-7.018-1.875-1.875-4.37-2.906-7.035-2.906-5.481 0-9.941 4.459-9.941 9.941 0 1.847.51 3.528 1.474 4.864l-.97 3.543 3.734-.928zm11.367-7.38c-.066-.109-.241-.175-.506-.307-.264-.132-1.562-.77-1.804-.858-.241-.088-.418-.132-.594.132-.176.265-.682.858-.836 1.034-.154.176-.308.198-.573.066-.264-.132-1.117-.412-2.126-1.313-.785-.7-1.314-1.564-1.468-1.828-.154-.264-.016-.407.117-.539.12-.12.264-.308.396-.462.132-.154.176-.264.264-.44.088-.176.044-.33-.022-.462-.066-.132-.594-1.431-.814-1.963-.214-.517-.433-.448-.594-.456-.153-.008-.33-.008-.506-.008-.176 0-.462.066-.704.33-.242.264-.924.903-.924 2.199 0 1.296.946 2.552 1.078 2.728.132.176 1.861 2.842 4.508 3.986.63.27 1.12.432 1.503.553.633.201 1.21.172 1.665.105.508-.074 1.562-.638 1.782-1.254.22-.616.22-1.144.154-1.254z"/></svg>
     </a>
 
-    <!-- Top Bar -->
     <div class="top-bar">
         <span data-i18n="top_address">📍 Main Road, Kadayanallur – 627 751</span>
         <div class="top-contact">
             <a href="tel:+918973109844">📞 8973109844</a>
-            <a href="https://wa.me/918973109844">💬 WhatsApp</a>
+            <a href="tel:+918300985240">📞 8300985240</a>
+            <a href="mailto:a2zkdnl@gmail.com">✉ a2zkdnl@gmail.com</a>
         </div>
     </div>
 
-    <!-- NAVIGATION -->
-    <nav class="nav">
+    <nav class="nav" aria-label="Primary Navigation">
         <a class="logo" href="index.html">
-            <img src="logo.png" alt="A to Z Travels Logo">
+            <img src="assets/logo-mark.svg" alt="A to Z Travels Emblem" width="42" height="42">
             <div class="logo-text">
                 <div class="ln">A to Z Travels</div>
-                <div class="ls">Umrah & Gulf Services</div>
+                <div class="ls">Umrah &amp; Gulf Services</div>
             </div>
         </a>
         <div class="nav-right">
             <ul class="nav-links">
                 <li><a href="index.html" data-i18n="nav_home">Home</a></li>
-                <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
-                <li><a href="hajj-umrah.html" data-i18n="nav_hajj">Hajj & Umrah</a></li>
-                <li><a href="services.html" data-i18n="nav_services">Services</a></li>
-                <li><a href="eservices.html" class="active" data-i18n="nav_eservices">e-Services</a></li>
-                <li><a href="social-media.html" data-i18n="nav_social">Social Media</a></li>
-                <li><a href="contact.html" data-i18n="nav_contact">Contact Us</a></li>
+                <li><a href="hajj-umrah.html" data-i18n="nav_hajj">Hajj &amp; Umrah</a></li>
+                <li><a href="services.html" data-i18n="nav_services">Flights &amp; Visas</a></li>
+                <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-btn active" aria-expanded="false" aria-haspopup="true">
+                        <span data-i18n="nav_more">More Services</span> <span class="nav-caret" aria-hidden="true">▾</span>
+                    </button>
+                    <div class="nav-dropdown-menu" role="menu">
+                        <a href="eservices.html" class="active" role="menuitem"><span data-i18n="nav_eservices">e-Services</span><small data-i18n="nav_eservices_sub">TN Govt &amp; Certificates</small></a>
+                        <a href="social-media.html" role="menuitem"><span data-i18n="nav_social">Social Media</span><small data-i18n="nav_social_sub">Local Marketing Plans</small></a>
+                    </div>
+                </li>
+                <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
             </ul>
-            <div class="lang-switch">
-                <button class="lang-btn active" onclick="switchLanguage('en')" id="btn-en">EN</button>
-                <button class="lang-btn" onclick="switchLanguage('ta')" id="btn-ta">தமிழ்</button>
+            <div class="lang-switch" role="group" aria-label="Language switch">
+                <button type="button" class="lang-btn active" onclick="switchLanguage('en')" id="btn-en" aria-pressed="true">EN</button>
+                <button type="button" class="lang-btn" onclick="switchLanguage('ta')" id="btn-ta" aria-pressed="false">தமிழ்</button>
             </div>
-            <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Toggle Menu">
+            <button type="button" class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu">
                 <span></span><span></span><span></span>
             </button>
         </div>
-        <div class="mobile-menu" id="mobileMenu">
-            <a href="index.html" onclick="toggleMenu()" data-i18n="nav_home">Home</a>
-            <a href="about.html" onclick="toggleMenu()" data-i18n="nav_about">About Us</a>
-            <a href="hajj-umrah.html" onclick="toggleMenu()" data-i18n="nav_hajj">Hajj & Umrah</a>
-            <a href="services.html" onclick="toggleMenu()" data-i18n="nav_services">Services</a>
-            <a href="eservices.html" onclick="toggleMenu()" data-i18n="nav_eservices">e-Services</a>
-            <a href="social-media.html" onclick="toggleMenu()" data-i18n="nav_social">Social Media</a>
-            <a href="contact.html" onclick="toggleMenu()" data-i18n="nav_contact">Contact Us</a>
-        </div>
     </nav>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-        <div class="hero-blur-overlay"></div>
-        <div class="hero-container">
-            <h1 class="h1"><span>e-Services</span></h1>
-            <p class="hsub" data-i18n="es_h1_sub">Trusted digital documentation and educational support since 2021.</p>
+    <div class="mobile-backdrop" id="mobileBackdrop" onclick="closeMenu()"></div>
+    <aside class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
+        <div class="mobile-menu-head">
+            <span>A to Z Travels</span>
+            <button type="button" class="mobile-close" onclick="closeMenu()" aria-label="Close Menu">✕</button>
         </div>
-    </section>
+        <div class="mobile-menu-label" data-i18n="m_travel">Travel &amp; Pilgrimage</div>
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="hajj-umrah.html" data-i18n="nav_hajj">Hajj &amp; Umrah</a>
+        <a href="services.html" data-i18n="nav_services">Flights &amp; Visas</a>
+        <a href="about.html" data-i18n="nav_about">About</a>
+        <a href="contact.html" data-i18n="nav_contact">Contact</a>
+        <div class="mobile-menu-label" data-i18n="m_local">Local Digital Services</div>
+        <a href="eservices.html" class="active" data-i18n="nav_eservices">e-Services</a>
+        <a href="social-media.html" data-i18n="nav_social">Social Media</a>
+    </aside>
 
-    <!-- E-SERVICES GRID -->
-    <section>
-        <div class="es-grid">
-            <!-- 1. Revenue Certificates -->
-            <div class="es-card">
-                <div class="es-card-head">
-                    <span class="icon">📜</span>
-                    <h3 data-i18n="es_c1_t">Revenue Certificates</h3>
-                </div>
-                <ul class="svc-list">
-                    <li data-i18n="es_c1_l1">Community Certificate</li>
-                    <li data-i18n="es_c1_l2">Income Certificate</li>
-                    <li data-i18n="es_c1_l3">Nativity Certificate</li>
-                    <li data-i18n="es_c1_l5">First Graduate Certificate</li>
-                    <li data-i18n="es_c1_l6">OBC Certificate</li>
-                    <li data-i18n="es_c1_l4">Legal Heir Certificate</li>
-                    <li data-i18n="es_c1_l7">Deserted Woman Certificate</li>
-                </ul>
+    <main id="main">
+        <section class="hero-sub hero-eservices">
+            <div class="hero-overlay"></div>
+            <div class="hero-sub-inner">
+                <h1 class="h1"><span class="hl" data-i18n="nav_eservices">e-Services</span></h1>
+                <p class="hsub" data-i18n="es_h1_sub">Trusted digital documentation and educational support in Kadayanallur since 2021.</p>
             </div>
+        </section>
 
-            <!-- 2. Education & Students -->
-            <div class="es-card">
-                <div class="es-card-head">
-                    <span class="icon">🎓</span>
-                    <h3 data-i18n="es_edu_t">Education & Students</h3>
-                </div>
-                <ul class="svc-list">
-                    <li data-i18n="es_edu_1">College & School Fee Payment</li>
-                    <li data-i18n="es_edu_2">Counselling Application Help</li>
-                    <li data-i18n="es_edu_3">College Admission Assistance</li>
-                    <li data-i18n="es_edu_4">Project Work / Thesis Editing</li>
-                    <li data-i18n="es_edu_5">College Notes Download</li>
-                    <li data-i18n="es_edu_6">Online Question Paper Creation</li>
-                </ul>
+        <section>
+            <div class="es-grid">
+                <article class="es-card">
+                    <div class="es-card-head"><span class="icon" aria-hidden="true">📜</span><h3 data-i18n="es_c1_t">Revenue Certificates</h3></div>
+                    <ul class="svc-list">
+                        <li data-i18n="es_c1_l1">Community Certificate</li>
+                        <li data-i18n="es_c1_l2">Income Certificate</li>
+                        <li data-i18n="es_c1_l3">Nativity Certificate</li>
+                        <li data-i18n="es_c1_l5">First Graduate Certificate</li>
+                        <li data-i18n="es_c1_l6">OBC Certificate</li>
+                        <li data-i18n="es_c1_l4">Legal Heir Certificate</li>
+                        <li data-i18n="es_c1_l7">Deserted Woman Certificate</li>
+                    </ul>
+                </article>
+                <article class="es-card">
+                    <div class="es-card-head"><span class="icon" aria-hidden="true">🎓</span><h3 data-i18n="es_edu_t">Education &amp; Students</h3></div>
+                    <ul class="svc-list">
+                        <li data-i18n="es_edu_1">College &amp; School Fee Payment</li>
+                        <li data-i18n="es_edu_2">Counselling Application Help</li>
+                        <li data-i18n="es_edu_3">College Admission Assistance</li>
+                        <li data-i18n="es_edu_4">Project Work / Thesis Editing</li>
+                        <li data-i18n="es_edu_5">College Notes Download</li>
+                        <li data-i18n="es_edu_6">Online Question Paper Creation</li>
+                    </ul>
+                </article>
+                <article class="es-card">
+                    <div class="es-card-head"><span class="icon" aria-hidden="true">🆔</span><h3 data-i18n="es_c2_t">Smart Card &amp; Identity</h3></div>
+                    <ul class="svc-list">
+                        <li data-i18n="es_c2_l1">New Ration Card Apply</li>
+                        <li data-i18n="es_c2_l2">Name Add / Deletion</li>
+                        <li data-i18n="es_c2_l3">Mobile Number Update</li>
+                        <li data-i18n="es_c3_l1">Aadhaar PVC &amp; Print</li>
+                        <li data-i18n="es_c3_l2">Voter ID Registration</li>
+                        <li data-i18n="es_c3_l3">PAN Card (New/Correction)</li>
+                    </ul>
+                </article>
+                <article class="es-card">
+                    <div class="es-card-head"><span class="icon" aria-hidden="true">🏗️</span><h3 data-i18n="es_con_t">Construction Services</h3></div>
+                    <ul class="svc-list">
+                        <li data-i18n="es_con_1">House Map (2D, 3D-VR)</li>
+                        <li data-i18n="es_con_2">Building Elevation Design</li>
+                        <li data-i18n="es_con_3">Interior Decoration Design</li>
+                    </ul>
+                    <div class="es-card-head" style="border-top: 1px solid rgba(201, 168, 76, 0.14);"><span class="icon" aria-hidden="true">⚖️</span><h3 data-i18n="es_leg_t">Legal &amp; Pension</h3></div>
+                    <ul class="svc-list">
+                        <li data-i18n="es_c4_l1">Self-Declaration Form</li>
+                        <li data-i18n="es_c6_l1">Old Age Pension (OAP)</li>
+                        <li data-i18n="es_c6_l2">Widow Pension</li>
+                    </ul>
+                </article>
+                <article class="es-card">
+                    <div class="es-card-head"><span class="icon" aria-hidden="true">🛠️</span><h3 data-i18n="es_gen_t">General Utility</h3></div>
+                    <ul class="svc-list">
+                        <li data-i18n="es_gen_1">Software Download &amp; Install</li>
+                        <li data-i18n="es_gen_2">All Types of Mobile Recharge</li>
+                        <li data-i18n="es_gen_3">Electricity (EB) Bill Payment</li>
+                        <li data-i18n="es_gen_4">Banking &amp; Money Transfer</li>
+                        <li data-i18n="es_gen_5">Job Typing (Tamil/English)</li>
+                        <li data-i18n="es_gen_6">Print / Xerox / Lamination</li>
+                        <li data-i18n="es_c6_l3">Vehicle Insurance</li>
+                    </ul>
+                </article>
+                <article class="es-card">
+                    <div class="es-card-head"><span class="icon" aria-hidden="true">🎫</span><h3 data-i18n="es_tix_t">Travel Tickets</h3></div>
+                    <ul class="svc-list">
+                        <li data-i18n="es_tix_1">Train Ticket Booking</li>
+                        <li data-i18n="es_tix_2">Bus Ticket Booking</li>
+                        <li data-i18n="es_tix_3">Cab / Taxi Booking</li>
+                    </ul>
+                    <div style="padding: 24px; text-align: center; margin-top: auto;">
+                        <a href="https://wa.me/918973109844?text=I%20need%20help%20with%20an%20e-Service" class="btn-wa-pulse" target="_blank" rel="noopener noreferrer">
+                            <span data-i18n="es_wa_btn">💬 Apply via WhatsApp</span>
+                        </a>
+                    </div>
+                </article>
             </div>
+        </section>
 
-            <!-- 3. Smart Card & Identity -->
-            <div class="es-card">
-                <div class="es-card-head">
-                    <span class="icon">🆔</span>
-                    <h3 data-i18n="es_c2_t">Smart Card & Identity</h3>
-                </div>
-                <ul class="svc-list">
-                    <li data-i18n="es_c2_l1">New Ration Card Apply</li>
-                    <li data-i18n="es_c2_l2">Name Add / Deletion</li>
-                    <li data-i18n="es_c2_l3">Mobile Number Update</li>
-                    <li data-i18n="es_c3_l1">Aadhaar PVC & Print</li>
-                    <li data-i18n="es_c3_l2">Voter ID Registration</li>
-                    <li data-i18n="es_c3_l3">PAN Card (New/Correction)</li>
-                </ul>
-            </div>
-
-            <!-- 4. Construction Services -->
-            <div class="es-card">
-                <div class="es-card-head">
-                    <span class="icon">🏗️</span>
-                    <h3 data-i18n="es_con_t">Construction Services</h3>
-                </div>
-                <ul class="svc-list">
-                    <li data-i18n="es_con_1">House Map (2D, 3D-VR)</li>
-                    <li data-i18n="es_con_2">Building Elevation Design</li>
-                    <li data-i18n="es_con_3">Interior Decoration Design</li>
-                </ul>
-                <div class="es-card-head" style="margin-top:10px; border-top: 1px solid rgba(201, 168, 76, 0.1);">
-                    <span class="icon">⚖️</span>
-                    <h3 data-i18n="es_leg_t">Legal & Pension</h3>
-                </div>
-                <ul class="svc-list">
-                    <li data-i18n="es_c4_l1">Self-Declaration Form</li>
-                    <li data-i18n="es_c6_l1">Old Age Pension (OAP)</li>
-                    <li data-i18n="es_c6_l2">Widow Pension</li>
-                </ul>
-            </div>
-
-            <!-- 5. General Utility -->
-            <div class="es-card">
-                <div class="es-card-head">
-                    <span class="icon">🛠️</span>
-                    <h3 data-i18n="es_gen_t">General Utility</h3>
-                </div>
-                <ul class="svc-list">
-                    <li data-i18n="es_gen_1">Software Download & Install</li>
-                    <li data-i18n="es_gen_2">All Types of Mobile Recharge</li>
-                    <li data-i18n="es_gen_3">Electricity (EB) Bill Payment</li>
-                    <li data-i18n="es_gen_4">Banking & Money Transfer</li>
-                    <li data-i18n="es_gen_5">Job Typing (Tamil/English)</li>
-                    <li data-i18n="es_gen_6">Print / Xerox / Lamination</li>
-                    <li data-i18n="es_c6_l3">Vehicle Insurance</li>
-                </ul>
-            </div>
-
-            <!-- 6. Travel Tickets -->
-            <div class="es-card">
-                <div class="es-card-head">
-                    <span class="icon">🎫</span>
-                    <h3 data-i18n="es_tix_t">Travel Tickets</h3>
-                </div>
-                <ul class="svc-list">
-                    <li data-i18n="es_tix_1">Train Ticket Booking</li>
-                    <li data-i18n="es_tix_2">Bus Ticket Booking</li>
-                    <li data-i18n="es_tix_3">Cab / Taxi Booking</li>
-                </ul>
-                <div style="padding: 30px; text-align: center; margin-top: auto;">
-                    <button class="btn-wa-pulse" onclick="window.open('https://wa.me/918973109844?text=I%20need%20help%20with%20an%20e-Service')">
-                        <span data-i18n="es_wa_btn">💬 Apply via WhatsApp</span>
-                    </button>
-                </div>
+        <div class="trust-strip">
+            <div class="trust-grid">
+                <div class="trust-item"><h4 data-i18n="tr_1_t">Secure Channels</h4><p data-i18n="tr_1_d">We use verified official portals for all documentation processing.</p></div>
+                <div class="trust-item"><h4 data-i18n="tr_2_t">Absolute Privacy</h4><p data-i18n="tr_2_d">Your personal IDs and sensitive data are handled with total confidentiality.</p></div>
+                <div class="trust-item"><h4 data-i18n="tr_3_t">Quick Delivery</h4><p data-i18n="tr_3_d">Operating since 2021 with fast tracking for all applications.</p></div>
             </div>
         </div>
-    </section>
+    </main>
 
-    <!-- TRUST STRIP -->
-    <div class="trust-strip">
-        <div class="trust-grid">
-            <div class="trust-item">
-                <h4 data-i18n="tr_1_t">Secure Channels</h4>
-                <p data-i18n="tr_1_d">We use verified official portals for all documentation processing.</p>
-            </div>
-            <div class="trust-item">
-                <h4 data-i18n="tr_2_t">Absolute Privacy</h4>
-                <p data-i18n="tr_2_d">Your personal IDs and sensitive data are handled with total confidentiality.</p>
-            </div>
-            <div class="trust-item">
-                <h4 data-i18n="tr_3_t">Quick Delivery</h4>
-                <p data-i18n="tr_3_d">Operating since 2021 with the fastest tracking for all applications.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- FOOTER -->
     <footer class="footer">
-        <div class="footer-grid">
-            <div class="f-logo-area">
-                <div class="f-logo-wrap">
-                    <div class="f-logo-text">A to Z Travels</div>
+        <div class="footer-top">
+            <div class="f-col f-about">
+                <div class="f-brand">
+                    <img src="assets/logo-mark.svg" alt="A to Z Travels Emblem" width="40" height="40">
+                    <span class="f-logo-text">A to Z Travels</span>
                 </div>
-                <p class="f-desc" data-i18n="footer_desc">Trusted travel agency in Kadayanallur since 2021. Gulf visit visas, Hajj & Umrah, air tickets, e-services.</p>
+                <p data-i18n="f_desc">Serving Kadayanallur since 2021 with trusted Gulf air tickets, guided Hajj &amp; Umrah packages, visit visas, and government e-services.</p>
                 <div class="f-socials">
-                    <a href="https://www.facebook.com/atoztravel" class="f-social-btn" target="_blank"><svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg></a>
-                    <a href="https://www.instagram.com/atozonlineservicestravels/" class="f-social-btn" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
-                    <a href="https://wa.me/918973109844" class="f-social-btn" target="_blank"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.891-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332 11.891-11.891 11.891-2.015 0-3.991-.51-5.747-1.474l-6.247 1.692zm6.75-4.414c1.554.921 3.03 1.385 4.603 1.385 5.481 0 9.941-4.459 9.941-9.941 0-2.648-1.031-5.143-2.906-7.018-1.875-1.875-4.37-2.906-7.035-2.906-5.481 0-9.941 4.459-9.941 9.941 0 1.847.51 3.528 1.474 4.864l-.97 3.543 3.734-.928zm11.367-7.38c-.066-.109-.241-.175-.506-.307-.264-.132-1.562-.77-1.804-.858-.241-.088-.418-.132-.594.132-.176.265-.682.858-.836 1.034-.154.176-.308.198-.573.066-.264-.132-1.117-.412-2.126-1.313-.785-.7-1.314-1.564-1.468-1.828-.154-.264-.016-.407.117-.539.12-.12.264-.308.396-.462.132-.154.176-.264.264-.44.088-.176.044-.33-.022-.462-.066-.132-.594-1.431-.814-1.963-.214-.517-.433-.448-.594-.456-.153-.008-.33-.008-.506-.008-.176 0-.462.066-.704.33-.242.264-.924.903-.924 2.199 0 1.296.946 2.552 1.078 2.728.132.176 1.861 2.842 4.508 3.986.63.27 1.12.432 1.503.553.633.201 1.21.172 1.665.105.508-.074 1.562-.638 1.782-1.254.22-.616.22-1.144.154-1.254z"/></svg></a>
-                    <a href="https://www.linkedin.com/company/travelsatoz/posts/?feedView=all" class="f-social-btn" target="_blank" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                    <a href="https://www.facebook.com/atoztravel" class="f-social-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/atozonlineservicestravels/" class="f-social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="https://wa.me/918973109844" class="f-social-icon" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.891-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332 11.891-11.891 11.891-2.015 0-3.991-.51-5.747-1.474l-6.247 1.692zm6.75-4.414c1.554.921 3.03 1.385 4.603 1.385 5.481 0 9.941-4.459 9.941-9.941 0-2.648-1.031-5.143-2.906-7.018-1.875-1.875-4.37-2.906-7.035-2.906-5.481 0-9.941 4.459-9.941 9.941 0 1.847.51 3.528 1.474 4.864l-.97 3.543 3.734-.928zm11.367-7.38c-.066-.109-.241-.175-.506-.307-.264-.132-1.562-.77-1.804-.858-.241-.088-.418-.132-.594.132-.176.265-.682.858-.836 1.034-.154.176-.308.198-.573.066-.264-.132-1.117-.412-2.126-1.313-.785-.7-1.314-1.564-1.468-1.828-.154-.264-.016-.407.117-.539.12-.12.264-.308.396-.462.132-.154.176-.264.264-.44.088-.176.044-.33-.022-.462-.066-.132-.594-1.431-.814-1.963-.214-.517-.433-.448-.594-.456-.153-.008-.33-.008-.506-.008-.176 0-.462.066-.704.33-.242.264-.924.903-.924 2.199 0 1.296.946 2.552 1.078 2.728.132.176 1.861 2.842 4.508 3.986.63.27 1.12.432 1.503.553.633.201 1.21.172 1.665.105.508-.074 1.562-.638 1.782-1.254.22-.616.22-1.144.154-1.254z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/company/travelsatoz/posts/?feedView=all" class="f-social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
                 </div>
             </div>
-            <div>
-                <h4 data-i18n="nav_services">Services</h4>
-                <ul class="f-list">
-                    <li><a href="services.html" data-i18n="nav_services">Travel Services</a></li>
-                    <li><a href="hajj-umrah.html" data-i18n="nav_hajj">Hajj & Umrah</a></li>
+            <div class="f-col">
+                <h4 data-i18n="f_travel">Travel Services</h4>
+                <ul class="f-links">
+                    <li><a href="hajj-umrah.html" data-i18n="nav_hajj">Hajj &amp; Umrah</a></li>
+                    <li><a href="services.html" data-i18n="svc_t1">Air Ticket Booking</a></li>
+                    <li><a href="services.html#gcc-visa" data-i18n="svc_t3">Gulf Visit Visas</a></li>
+                    <li><a href="services.html#passport-advisor" data-i18n="svc_t4_p">Passport Services</a></li>
                 </ul>
             </div>
-            <div>
-                <h4 data-i18n="f_gulf">Gulf Support</h4>
-                <ul class="f-list">
-                    <li>🇦🇪 UAE</li>
-                    <li>🇸🇦 Saudi Arabia</li>
-                    <li>🇶🇦 Qatar</li>
-                    <li>🇰🇼 Kuwait</li>
+            <div class="f-col">
+                <h4 data-i18n="f_company">Explore</h4>
+                <ul class="f-links">
+                    <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                    <li><a href="eservices.html" data-i18n="nav_eservices">e-Services</a></li>
+                    <li><a href="social-media.html" data-i18n="nav_social">Social Media</a></li>
+                    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
                 </ul>
             </div>
-            <div>
-                <h4 data-i18n="nav_contact">Contact</h4>
-                <ul class="f-list">
-                    <li>Phone: 8973109844</li>
-                    <li>Email: a2zkdnl@gmail.com</li>
-                    <li><a href="contact.html" data-i18n="office_addr">📍 445/9, Main Road, Kadayanallur – 627 751.</a></li>
-                </ul>
+            <div class="f-col">
+                <h4 data-i18n="f_touch">Connect With Us</h4>
+                <div class="f-contact-item">
+                    <div class="f-contact-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+                    <div class="f-contact-text"><strong data-i18n="f_office">Main Office</strong>445/9, First Floor, Mohideen Pallivasal Complex, Main Road, Kadayanallur – 627 751.</div>
+                </div>
+                <div class="f-contact-item">
+                    <div class="f-contact-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.82 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1H3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+                    <div class="f-contact-text"><strong data-i18n="f_phone">Phone &amp; WhatsApp</strong><a href="tel:+918973109844">+91 8973109844</a><br><a href="tel:+918300985240">+91 8300985240</a></div>
+                </div>
+                <div class="f-contact-item">
+                    <div class="f-contact-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+                    <div class="f-contact-text"><strong data-i18n="f_email">Email Enquiries</strong><a href="mailto:a2zkdnl@gmail.com">a2zkdnl@gmail.com</a></div>
+                </div>
             </div>
         </div>
-        <div class="footer-bottom" style="text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; font-size: 12px; color: var(--text-gray);">
-            <p>&copy; 2025 A to Z Travels & Umrah Service • Kadayanallur</p>
+        <div class="footer-bottom">
+            <div class="f-copy" data-i18n="footer_copy">© 2026 A to Z Travels &amp; Umrah Service. All rights reserved.</div>
+            <div class="f-copy" data-i18n="footer_tag">Kadayanallur, Tenkasi District, Tamil Nadu</div>
         </div>
     </footer>
 
     <script>
-        const translations = {
-            'en': {
-                'nav_home': 'Home', 'nav_about': 'About Us', 'nav_hajj': 'Hajj & Umrah', 'nav_services': 'Services', 'nav_eservices': 'e-Services', 'nav_social': 'Social Media', 'nav_contact': 'Contact Us',
-                'es_h1_sub': 'Trusted digital documentation and educational support since 2021.',
-                'es_sl': 'Documentation Hub', 'es_st': 'Premium Digital Solutions',
-                'es_c1_t': 'Revenue Certificates', 'es_c1_l1': 'Community Certificate', 'es_c1_l2': 'Income Certificate', 'es_c1_l3': 'Nativity Certificate', 'es_c1_l4': 'Legal Heir Certificate', 'es_c1_l5': 'First Graduate Certificate', 'es_c1_l6': 'OBC Certificate', 'es_c1_l7': 'Deserted Woman Certificate',
-                'es_c2_t': 'Ration Card (Smart Card)', 'es_c2_l1': 'New Smart Card Apply', 'es_c2_l2': 'Name Add / Deletion', 'es_c2_l3': 'Mobile Number Update', 'es_c2_l4': 'Address Change',
-                'es_c3_t': 'Identity Services', 'es_c3_l1': 'Aadhaar PVC & Print', 'es_c3_l2': 'Voter ID Registration', 'es_c3_l3': 'PAN Card (New/Correction)',
-                'es_c4_t': 'Legal & Official', 'es_c4_l1': 'Self-Declaration Form', 'es_c6_l1': 'Old Age Pension (OAP)', 'es_c6_l2': 'Widow Pension',
-                'es_edu_t': 'Education & Students', 'es_edu_1': 'College & School Fee Payment', 'es_edu_2': 'Counselling Application Help', 'es_edu_3': 'College Admission Assistance', 'es_edu_4': 'Project Work / Thesis Editing', 'es_edu_5': 'College Notes Download', 'es_edu_6': 'Online Question Paper Creation',
-                'es_con_t': 'Construction Services', 'es_con_1': 'House Map (2D, 3D-VR)', 'es_con_2': 'Building Elevation Design', 'es_con_3': 'Interior Decoration Design',
-                'es_gen_t': 'General Utility', 'es_gen_1': 'Software Download & Install', 'es_gen_2': 'All Types of Mobile Recharge', 'es_gen_3': 'Electricity (EB) Bill Payment', 'es_gen_4': 'Banking & Money Transfer', 'es_gen_5': 'Job Typing (Tamil/English)', 'es_gen_6': 'Print / Xerox / Lamination', 'es_c6_l3': 'Vehicle Insurance',
-                'es_tix_t': 'Travel Tickets', 'es_tix_1': 'Train Ticket Booking', 'es_tix_2': 'Bus Ticket Booking', 'es_tix_3': 'Cab / Taxi Booking',
-                'tr_1_t': 'Secure Channels', 'tr_1_d': 'We use verified official portals for all documentation processing.',
-                'tr_2_t': 'Absolute Privacy', 'tr_2_d': 'Your personal IDs and sensitive data are handled with total confidentiality.',
-                'tr_3_t': 'Quick Delivery', 'tr_3_d': 'Operating since 2021 with the fastest tracking for all applications.',
-                'proc_sl': 'Simple Process', 'proc_st': '4-Step Service Flow',
-                's1_t_es': 'Send ID Copies', 's1_d_es': 'WhatsApp your existing IDs and required details to us.',
-                's2_t': 'Eligibility Check', 's2_d': 'We verify if all required documents are ready for submission.',
-                's3_t': 'Online Submission', 's3_d': 'We handle the form filling and portal application fee payment.',
-                's4_t_es': 'Receive Document', 's4_d_es': 'Once approved, your document is sent directly to your WhatsApp.',
-                'es_wa_btn': '💬 Apply via WhatsApp',
-                'footer_desc': 'Trusted travel agency in Kadayanallur since 2021. Gulf visit visas, Hajj & Umrah, air tickets, e-services.', 
-                'office_addr': '📍 445/9, Main Road, Kadayanallur – 627 751.'
+        window.PAGE_TRANSLATIONS = {
+            en: {
+                es_h1_sub: 'Trusted digital documentation and educational support in Kadayanallur since 2021.',
+                es_c1_t: 'Revenue Certificates', es_c1_l1: 'Community Certificate', es_c1_l2: 'Income Certificate', es_c1_l3: 'Nativity Certificate', es_c1_l4: 'Legal Heir Certificate', es_c1_l5: 'First Graduate Certificate', es_c1_l6: 'OBC Certificate', es_c1_l7: 'Deserted Woman Certificate',
+                es_c2_t: 'Smart Card & Identity', es_c2_l1: 'New Ration Card Apply', es_c2_l2: 'Name Add / Deletion', es_c2_l3: 'Mobile Number Update', es_c3_l1: 'Aadhaar PVC & Print', es_c3_l2: 'Voter ID Registration', es_c3_l3: 'PAN Card (New/Correction)',
+                es_leg_t: 'Legal & Pension', es_c4_l1: 'Self-Declaration Form', es_c6_l1: 'Old Age Pension (OAP)', es_c6_l2: 'Widow Pension',
+                es_edu_t: 'Education & Students', es_edu_1: 'College & School Fee Payment', es_edu_2: 'Counselling Application Help', es_edu_3: 'College Admission Assistance', es_edu_4: 'Project Work / Thesis Editing', es_edu_5: 'College Notes Download', es_edu_6: 'Online Question Paper Creation',
+                es_con_t: 'Construction Services', es_con_1: 'House Map (2D, 3D-VR)', es_con_2: 'Building Elevation Design', es_con_3: 'Interior Decoration Design',
+                es_gen_t: 'General Utility', es_gen_1: 'Software Download & Install', es_gen_2: 'All Types of Mobile Recharge', es_gen_3: 'Electricity (EB) Bill Payment', es_gen_4: 'Banking & Money Transfer', es_gen_5: 'Job Typing (Tamil/English)', es_gen_6: 'Print / Xerox / Lamination', es_c6_l3: 'Vehicle Insurance',
+                es_tix_t: 'Travel Tickets', es_tix_1: 'Train Ticket Booking', es_tix_2: 'Bus Ticket Booking', es_tix_3: 'Cab / Taxi Booking',
+                es_wa_btn: '💬 Apply via WhatsApp',
+                tr_1_t: 'Secure Channels', tr_1_d: 'We use verified official portals for all documentation processing.',
+                tr_2_t: 'Absolute Privacy', tr_2_d: 'Your personal IDs and sensitive data are handled with total confidentiality.',
+                tr_3_t: 'Quick Delivery', tr_3_d: 'Operating since 2021 with fast tracking for all applications.'
             },
-            'ta': {
-                'nav_home': 'முகப்பு', 'nav_about': 'எங்களைப் பற்றி', 'nav_hajj': 'ஹஜ் & உம்ரா', 'nav_services': 'சேவைகள்', 'nav_eservices': 'மின் சேவைகள்', 'nav_social': 'சமூக ஊடகம்', 'nav_contact': 'தொடர்பு கொள்ள',
-                'es_h1_sub': '2021 முதல் சிறந்த டிஜிட்டல் ஆவணங்கள் மற்றும் கல்வி வழிகாட்டுதல் மையம்.',
-                'es_sl': 'ஆவண மையம்', 'es_st': 'டிஜிட்டல் தீர்வுகள்',
-                'es_c1_t': 'வருவாய்த் துறை சான்றிதழ்கள்', 'es_c1_l1': 'சாதிச் சான்றிதழ்', 'es_c1_l2': 'வருமானச் சான்றிதழ்', 'es_c1_l3': 'இருப்பிடச் சான்றிதழ்', 'es_c1_l4': 'வாரிசு சான்றிதழ்', 'es_c1_l5': 'முதல் பட்டதாரி சான்றிதழ்', 'es_c1_l6': 'OBC சான்றிதழ்', 'es_c1_l7': 'கைவிடப்பட்ட பெண் சான்றிதழ்',
-                'es_c2_t': 'ரேஷன் கார்டு சேவைகள்', 'es_c2_l1': 'புதிய ஸ்மார்ட் கார்டு விண்ணப்பம்', 'es_c2_l2': 'பெயர் சேர்த்தல் / நீக்கல்', 'es_c2_l3': 'செல்போன் எண் மாற்றம்', 'es_c2_l4': 'முகவரி மாற்றம்',
-                'es_c3_t': 'அடையாள அட்டை சேவைகள்', 'es_c3_l1': 'ஆதார் கார்டு PVC & பிரிண்ட்', 'es_c3_l2': 'புதிய வாக்காளர் அடையாள அட்டை', 'es_c3_l3': 'PAN கார்டு (புதிய/திருத்தம்)',
-                'es_c4_t': 'சட்ட மற்றும் அதிகாரப்பூர்வ', 'es_c4_l1': 'சுய அறிவிப்பு படிவம்', 'es_c6_l1': 'முதியோர் ஓய்வூதியம் (OAP)', 'es_c6_l2': 'விதவை ஓய்வூதியம்',
-                'es_edu_t': 'கல்வி மற்றும் மாணவர்கள்', 'es_edu_1': 'கல்லூரி மற்றும் பள்ளி கட்டணம் செலுத்துதல்', 'es_edu_2': 'கவுன்சிலிங் விண்ணப்ப உதவி', 'es_edu_3': 'கல்லூரி அட்மிஷன் உதவி', 'es_edu_4': 'ப்ராஜெக்ட் ஒர்க் / Thesis எடிட்டிங்', 'es_edu_5': 'கல்லூரி நோட்ஸ் டவுன்லோட்', 'es_edu_6': 'ஆன்லைன் வினாத்தாள் உருவாக்கம்',
-                'es_con_t': 'கட்டுமான துறை சேவைகள்', 'es_con_1': 'வீட்டு வரைபடம் (2D, 3D-VR)', 'es_con_2': 'வீட்டு முகப்பு டிசைன் (Elevation)', 'es_con_3': 'உட்புற வடிவமைப்பு (Interior Design)',
-                'es_gen_t': 'பிற முக்கிய சேவைகள்', 'es_gen_1': 'சாப்ட்வேர் டவுன்லோட் & இன்ஸ்டால்', 'es_gen_2': 'அனைத்து விதமான ரீசார்ஜ்', 'es_gen_3': 'மின் கட்டணம் செலுத்துதல்', 'es_gen_4': 'வங்கி பரிவர்த்தனை', 'es_gen_5': 'ஜாப் டைப்பிங் (தமிழ்/இங்கிலீஷ்)', 'es_gen_6': 'பிரிண்ட் / ஜெராக்ஸ் / லேமினேஷன்', 'es_c6_l3': 'வாகன இன்சூரன்ஸ்',
-                'es_tix_t': 'பயண சீட்டு சேவைகள்', 'es_tix_1': 'தொடர்வண்டி டிக்கெட் முன்பதிவு', 'es_tix_2': 'பஸ் டிக்கெட் முன்பதிவு', 'es_tix_3': 'கேப் / டாக்ஸி புக்கிங்',
-                'tr_1_t': 'பாதுகாப்பான வழிகள்', 'tr_1_d': 'உங்களின் அனைத்து ஆவணத் தேவைகளுக்கும் அதிகாரப்பூர்வ சர்வர்களை மட்டுமே பயன்படுத்துகிறோம்.',
-                'tr_2_t': 'முழு ரகசியம்', 'tr_2_d': 'உங்களின் அடையாள அட்டைகள் மற்றும் தனிப்பட்ட விவரங்கள் மிகவும் ரகசியமாகப் பாதுகாக்கப்படும்.',
-                'tr_3_t': 'வேகமான சேவை', 'tr_3_d': '2021 முதல் கடையநல்லூர் மக்களின் தேவைகளை அறிந்து சிறந்த சேவை.',
-                'proc_sl': 'எளிமையான முறை', 'proc_st': '4-படி சேவை செயல்முறை',
-                's1_t_es': 'ஆவணங்களை அனுப்பவும்', 's1_d_es': 'உங்களின் அடையாள அட்டை நகல்களை வாட்ஸ்அப் மூலம் எங்களுக்கு அனுப்பவும்.',
-                's2_t': 'தகுதியை உறுதிப்படுத்துதல்', 's2_d': 'தேவையான அனைத்து ஆவணங்களும் சரியாக உள்ளதா என்பதை நாங்கள் சரிபார்ப்போம்.',
-                's3_t': 'இணைய வழி விண்ணப்பம்', 's3_d': 'விண்ணப்பப் படிவத்தைப் பூர்த்தி செய்து அரசு கட்டணத்தை நாங்கள் செலுத்துவோம்.',
-                's4_t_es': 'ஆவணத்தைப் பெறுதல்', 's4_d_es': 'அனுமதி கிடைத்தவுடன், உங்களின் ஆவணம் நேரடியாக வாட்ஸ்அப்பிற்கு வரும்.',
-                'es_wa_btn': '💬 வாட்ஸ்அப் மூலம் விண்ணப்பிக்க',
-                'footer_desc': '2021 முதல் கடையநல்லூரில் சிறந்த சேவை. வளைகுடா விசா, ஹஜ் மற்றும் உம்ரா, மின் சேவைகள்.', 
-                'office_addr': '📍 445/9, மெயின் ரோடு, கடையநல்லூர் – 627 751.'
+            ta: {
+                es_h1_sub: '2021 முதல் சிறந்த டிஜிட்டல் ஆவணங்கள் மற்றும் கல்வி வழிகாட்டுதல் மையம்.',
+                es_c1_t: 'வருவாய்த் துறை சான்றிதழ்கள்', es_c1_l1: 'சாதிச் சான்றிதழ்', es_c1_l2: 'வருமானச் சான்றிதழ்', es_c1_l3: 'இருப்பிடச் சான்றிதழ்', es_c1_l4: 'வாரிசு சான்றிதழ்', es_c1_l5: 'முதல் பட்டதாரி சான்றிதழ்', es_c1_l6: 'OBC சான்றிதழ்', es_c1_l7: 'கைவிடப்பட்ட பெண் சான்றிதழ்',
+                es_c2_t: 'ரேஷன் கார்டு & அடையாள அட்டை', es_c2_l1: 'புதிய ஸ்மார்ட் கார்டு விண்ணப்பம்', es_c2_l2: 'பெயர் சேர்த்தல் / நீக்கல்', es_c2_l3: 'செல்போன் எண் மாற்றம்', es_c3_l1: 'ஆதார் கார்டு PVC & பிரிண்ட்', es_c3_l2: 'புதிய வாக்காளர் அடையாள அட்டை', es_c3_l3: 'PAN கார்டு (புதிய/திருத்தம்)',
+                es_leg_t: 'சட்டம் & ஓய்வூதியம்', es_c4_l1: 'சுய அறிவிப்பு படிவம்', es_c6_l1: 'முதியோர் ஓய்வூதியம் (OAP)', es_c6_l2: 'விதவை ஓய்வூதியம்',
+                es_edu_t: 'கல்வி மற்றும் மாணவர்கள்', es_edu_1: 'கல்லூரி மற்றும் பள்ளி கட்டணம் செலுத்துதல்', es_edu_2: 'கவுன்சிலிங் விண்ணப்ப உதவி', es_edu_3: 'கல்லூரி அட்மிஷன் உதவி', es_edu_4: 'ப்ராஜெக்ட் ஒர்க் / Thesis எடிட்டிங்', es_edu_5: 'கல்லூரி நோட்ஸ் டவுன்லோட்', es_edu_6: 'ஆன்லைன் வினாத்தாள் உருவாக்கம்',
+                es_con_t: 'கட்டுமான துறை சேவைகள்', es_con_1: 'வீட்டு வரைபடம் (2D, 3D-VR)', es_con_2: 'வீட்டு முகப்பு டிசைன் (Elevation)', es_con_3: 'உட்புற வடிவமைப்பு (Interior Design)',
+                es_gen_t: 'பிற முக்கிய சேவைகள்', es_gen_1: 'சாப்ட்வேர் டவுன்லோட் & இன்ஸ்டால்', es_gen_2: 'அனைத்து விதமான ரீசார்ஜ்', es_gen_3: 'மின் கட்டணம் செலுத்துதல்', es_gen_4: 'வங்கி பரிவர்த்தனை', es_gen_5: 'ஜாப் டைப்பிங் (தமிழ்/இங்கிலீஷ்)', es_gen_6: 'பிரிண்ட் / ஜெராக்ஸ் / லேமினேஷன்', es_c6_l3: 'வாகன இன்சூரன்ஸ்',
+                es_tix_t: 'பயண சீட்டு சேவைகள்', es_tix_1: 'தொடர்வண்டி டிக்கெட் முன்பதிவு', es_tix_2: 'பஸ் டிக்கெட் முன்பதிவு', es_tix_3: 'கேப் / டாக்ஸி புக்கிங்',
+                es_wa_btn: '💬 வாட்ஸ்அப் மூலம் விண்ணப்பிக்க',
+                tr_1_t: 'பாதுகாப்பான வழிகள்', tr_1_d: 'உங்களின் அனைத்து ஆவணத் தேவைகளுக்கும் அதிகாரப்பூர்வ சர்வர்களை மட்டுமே பயன்படுத்துகிறோம்.',
+                tr_2_t: 'முழு ரகசியம்', tr_2_d: 'உங்களின் அடையாள அட்டைகள் மற்றும் தனிப்பட்ட விவரங்கள் மிகவும் ரகசியமாகப் பாதுகாக்கப்படும்.',
+                tr_3_t: 'வேகமான சேவை', tr_3_d: '2021 முதல் கடையநல்லூர் மக்களின் தேவைகளை அறிந்து சிறந்த சேவை.'
             }
         };
-
-        function switchLanguage(lang) {
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang][key]) el.innerText = translations[lang][key];
-            });
-            document.body.className = 'a2z lang-' + lang;
-            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById(`btn-${lang}`).classList.add('active');
-            localStorage.setItem('preferredLang', lang);
-        }
-
-        function toggleMenu() {
-            const menu = document.getElementById('mobileMenu');
-            menu.classList.toggle('active');
-        }
-
-        window.onload = () => {
-            switchLanguage(localStorage.getItem('preferredLang') || 'en');
-        };
     </script>
+    <script src="assets/app.js" defer></script>
 </body>
 </html>

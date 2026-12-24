@@ -4,490 +4,282 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Social Media Marketing | A to Z Travels Kadayanallur</title>
-    
-    <!-- FAVICON -->
-    <link rel="icon" type="image/jpeg" href="logo.jpg">
-    <link rel="shortcut icon" href="logo.jpg">
-    
-    <style>
-        /* Base & Variables */
-        :root {
-            --primary-gold: #C9A84C;
-            --dark-gold: #8B6914;
-            --bg-dark: #070E1A;
-            --bg-accent: #0D1B2E;
-            --text-gray: #8A9BB0;
-            --whatsapp-green: #25D366;
-            --glass-border: rgba(201, 168, 76, 0.2);
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-dark); color: #fff; line-height: 1.6; overflow-x: hidden; }
-        a { text-decoration: none; transition: 0.3s; color: inherit; }
-        ul { list-style: none; }
-
-        /* --- TAMIL FONT SIZE --- */
-        body.lang-ta { font-size: 15px; }
-        body.lang-ta .h1 { font-size: clamp(24px, 4vw, 44px); line-height: 1.35; }
-        body.lang-ta .nav-links a, body.lang-ta .mobile-menu a { font-size: 11px; }
-
-        /* Top Bar */
-        .top-bar { background: var(--dark-gold); padding: 8px 5%; font-size: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; position: relative; z-index: 1001; }
-        .top-bar a { color: #fff; margin-left: 15px; }
-
-        /* Navigation */
-        .nav { background: rgba(7, 14, 26, 0.98); padding: 15px 5%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--glass-border); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
-        
-        .logo { display: flex; align-items: center; gap: 12px; min-width: 220px; }
-        .logo img { 
-            height: 38px !important; 
-            width: auto; 
-            object-fit: contain; 
-            background: #fff;
-            padding: 4px;
-            border-radius: 6px;
-            box-shadow: 0 0 15px rgba(255,255,255,0.15);
-        }
-        .logo-text .ln { font-family: Georgia, serif; font-size: 18px; font-weight: 700; color: var(--primary-gold); line-height: 1.2; }
-        .logo-text .ls { font-size: 9px; text-transform: uppercase; color: var(--text-gray); letter-spacing: 1px; }
-
-        .nav-right { display: flex; align-items: center; gap: 20px; }
-        .nav-links { display: flex; gap: 14px; align-items: center; }
-        .nav-links a { color: rgba(255, 255, 255, 0.85); font-size: 11.5px; font-weight: 600; white-space: nowrap; transition: 0.3s; text-transform: uppercase; letter-spacing: 0.5px; }
-        .nav-links a:hover, .nav-links a.active { color: var(--primary-gold); }
-
-        .menu-toggle { display: none; background: transparent; border: none; cursor: pointer; padding: 5px; z-index: 1002; outline: none; }
-        .menu-toggle span { display: block; width: 25px; height: 2px; background: #fff; margin: 5px 0; transition: 0.3s; }
-
-        .mobile-menu { display: none; position: fixed; top: 0; right: 0; width: 280px; height: 100vh; background: var(--bg-dark); box-shadow: -10px 0 30px rgba(0,0,0,0.5); padding: 80px 25px; flex-direction: column; gap: 15px; z-index: 1001; }
-        .mobile-menu.active { display: flex; }
-        .mobile-menu a { color: #fff; font-size: 16px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px; }
-
-        .lang-switch { display: flex; background: rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 2px; border: 1px solid rgba(201,168,76,0.3); }
-        .lang-btn { padding: 3px 10px; border-radius: 18px; font-size: 10px; cursor: pointer; border: none; background: transparent; color: #fff; font-weight: 600; }
-        .lang-btn.active { background: var(--primary-gold); color: var(--bg-dark); }
-
-        /* --- HERO --- */
-        .hero { min-height: 45vh; width: 100%; display: flex; align-items: center; background: url('https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1600&q=80') no-repeat center center; background-size: cover; position: relative; }
-        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(7,14,26,0.95), rgba(7,14,26,0.7)); backdrop-filter: blur(3px); z-index: 2; }
-        .hero-container { width: 100%; max-width: 1200px; padding: 0 5%; position: relative; z-index: 10; text-align: center; }
-        .h1 { font-family: Georgia, serif; font-size: clamp(32px, 5vw, 62px); color: #fff; }
-        .h1 span { color: var(--primary-gold); font-style: italic; }
-        .hsub { color: var(--text-gray); font-weight: 600; margin-top: 15px; font-size: 18px; letter-spacing: 0.5px; }
-
-        /* --- CONTENT SECTION --- */
-        section { padding: 80px 5%; }
-        .section-header { text-align: center; margin-bottom: 50px; }
-        .section-header .sl { color: var(--primary-gold); text-transform: uppercase; letter-spacing: 4px; font-size: 11px; margin-bottom: 10px; display: block; font-weight: 800; }
-        .section-header .st { font-family: Georgia, serif; font-size: clamp(24px, 3.5vw, 40px); color: #fff; }
-
-        /* PRICING GRID */
-        .sm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px; max-width: 1400px; margin: 0 auto; }
-        .sm-card { background: var(--bg-accent); border: 1px solid var(--glass-border); border-radius: 12px; transition: 0.3s; display: flex; flex-direction: column; overflow: hidden; }
-        .sm-card:hover { border-color: var(--primary-gold); transform: translateY(-5px); background: #11233d; }
-        
-        .sm-card-head { padding: 25px 30px; background: rgba(201, 168, 76, 0.05); border-bottom: 1px solid rgba(201, 168, 76, 0.1); display: flex; align-items: center; gap: 15px; }
-        .sm-card-head .icon { font-size: 32px; }
-        .sm-card-head h3 { font-family: Georgia, serif; color: var(--primary-gold); font-size: 20px; line-height: 1.2; }
-        .sm-card-head .plan-label { font-size: 10px; color: var(--text-gray); text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 4px; }
-        
-        .svc-list { padding: 25px 30px; flex-grow: 1; }
-        .svc-list li { color: rgba(255,255,255,0.85); font-size: 14.5px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.03); position: relative; padding-left: 20px; }
-        .svc-list li::before { content: '✓'; position: absolute; left: 0; color: var(--primary-gold); font-weight: 900; }
-        .svc-list li:last-child { border: none; margin-bottom: 0; }
-
-        .btn-wa-pulse { background: var(--whatsapp-green); color: white; padding: 14px 28px; border-radius: 50px; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); animation: btnPulse 2s infinite; cursor: pointer; border: none; }
-        @keyframes btnPulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
-
-        /* BUSINESS CATEGORIES */
-        .biz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; max-width: 1200px; margin: 0 auto; }
-        .biz-card { background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: 10px; padding: 25px; text-align: center; transition: 0.3s; }
-        .biz-card:hover { border-color: var(--primary-gold); background: rgba(201, 168, 76, 0.05); }
-        .biz-icon { font-size: 32px; margin-bottom: 10px; display: block; }
-        .biz-card h4 { font-family: Georgia, serif; color: var(--primary-gold); font-size: 16px; margin-bottom: 5px; }
-        .biz-card p { font-size: 12.5px; color: var(--text-gray); }
-
-        /* TRUST STRIP */
-        .trust-strip { background: linear-gradient(to right, #0a1626, #070e1a); padding: 60px 5%; text-align: center; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); margin: 40px 0; }
-        .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1100px; margin: 0 auto; }
-        .trust-item h4 { color: var(--primary-gold); font-size: 18px; font-family: Georgia, serif; margin-bottom: 10px; }
-        .trust-item p { font-size: 13.5px; color: var(--text-gray); }
-
-        /* --- FOOTER --- */
-        .footer { background: #030811; border-top: 1px solid var(--glass-border); padding: 80px 5% 40px; color: #f0f0f0; }
-        .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1.3fr; gap: 40px; margin-bottom: 60px; }
-        .f-col h4 { color: var(--primary-gold); font-family: Georgia, serif; font-size: 16px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; position: relative; padding-bottom: 10px; }
-        .f-col h4::after { content: ''; position: absolute; bottom: 0; left: 0; width: 30px; height: 2px; background: var(--primary-gold); }
-        .f-about .f-logo-text { font-family: Georgia, serif; font-size: 24px; color: var(--primary-gold); font-weight: 700; display: block; margin-bottom: 20px; }
-        .f-about p { font-size: 14px; color: var(--text-gray); line-height: 1.8; }
-        .f-socials { display: flex; gap: 12px; margin-top: 20px; }
-        .f-social-icon { width: 40px; height: 40px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-        .f-social-icon svg { width: 18px; height: 18px; fill: var(--text-gray); }
-        .f-social-icon:hover { background: var(--primary-gold); transform: translateY(-3px); }
-        .f-social-icon:hover svg { fill: var(--bg-dark); }
-        .f-links a { font-size: 14px; color: var(--text-gray); display: block; margin-bottom: 12px; }
-        .f-links a:hover { color: var(--primary-gold); padding-left: 5px; }
-
-        .f-contact-item { display: flex; gap: 15px; margin-bottom: 20px; }
-        .f-contact-icon { width: 32px; height: 32px; background: rgba(201,168,76,0.1); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .f-contact-icon svg { width: 16px; height: 16px; fill: var(--primary-gold); }
-        .f-contact-text { font-size: 13.5px; color: var(--text-gray); line-height: 1.5; }
-        .f-contact-text strong { color: #fff; display: block; font-size: 12px; text-transform: uppercase; margin-bottom: 2px; }
-
-        /* Floating WhatsApp */
-        .floating-wa { position: fixed; bottom: 30px; right: 30px; background: var(--whatsapp-green); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 9999; animation: pulse 2s infinite; }
-        .floating-wa svg { width: 35px; height: 35px; fill: white; }
-        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
-
-        /* RESPONSIVE */
-        @media (max-width: 1024px) {
-            .nav-links { display: none !important; }
-            .menu-toggle { display: block !important; }
-            .footer-top { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 768px) {
-            .hero-container { text-align: center; }
-            .footer-top { grid-template-columns: 1fr; }
-        }
-    </style>
+    <meta name="description" content="Affordable Facebook, Instagram, and WhatsApp marketing packages in Tamil &amp; English for local businesses in Kadayanallur and Tenkasi/Tirunelveli district.">
+    <link rel="canonical" href="https://travelsatoz.in/social-media.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="A to Z Travels &amp; Umrah Service">
+    <meta property="og:title" content="Social Media Marketing | A to Z Travels Kadayanallur">
+    <meta property="og:description" content="Grow your Kadayanallur business with targeted Facebook, Instagram &amp; WhatsApp marketing plans.">
+    <meta property="og:url" content="https://travelsatoz.in/social-media.html">
+    <meta property="og:image" content="https://travelsatoz.in/assets/og-makkah.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="alternate icon" type="image/jpeg" href="logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body class="a2z">
+<body class="lang-en">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Floating WhatsApp -->
-    <a href="https://wa.me/918973109844" class="floating-wa" target="_blank" aria-label="Chat on WhatsApp">
-        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.891-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332 11.891-11.891 11.891-2.015 0-3.991-.51-5.747-1.474l-6.247 1.692zm6.75-4.414c1.554.921 3.03 1.385 4.603 1.385 5.481 0 9.941-4.459 9.941-9.941 0-2.648-1.031-5.143-2.906-7.018-1.875-1.875-4.37-2.906-7.035-2.906-5.481 0-9.941 4.459-9.941 9.941 0 1.847.51 3.528 1.474 4.864l-.97 3.543 3.734-.928zm11.367-7.38c-.066-.109-.241-.175-.506-.307-.264-.132-1.562-.77-1.804-.858-.241-.088-.418-.132-.594.132-.176.265-.682.858-.836 1.034-.154.176-.308.198-.573.066-.264-.132-1.117-.412-2.126-1.313-.785-.7-1.314-1.564-1.468-1.828-.154-.264-.016-.407.117-.539.12-.12.264-.308.396-.462.132-.154.176-.264.264-.44.088-.176.044-.33-.022-.462-.066-.132-.594-1.431-.814-1.963-.214-.517-.433-.448-.594-.456-.153-.008-.33-.008-.506-.008-.176 0-.462.066-.704.33-.242.264-.924.903-.924 2.199 0 1.296.946 2.552 1.078 2.728.132.176 1.861 2.842 4.508 3.986.63.27 1.12.432 1.503.553.633.201 1.21.172 1.665.105.508-.074 1.562-.638 1.782-1.254.22-.616.22-1.144.154-1.254z"/></svg>
+    <a href="https://wa.me/918973109844" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.891-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332 11.891-11.891 11.891-2.015 0-3.991-.51-5.747-1.474l-6.247 1.692zm6.75-4.414c1.554.921 3.03 1.385 4.603 1.385 5.481 0 9.941-4.459 9.941-9.941 0-2.648-1.031-5.143-2.906-7.018-1.875-1.875-4.37-2.906-7.035-2.906-5.481 0-9.941 4.459-9.941 9.941 0 1.847.51 3.528 1.474 4.864l-.97 3.543 3.734-.928zm11.367-7.38c-.066-.109-.241-.175-.506-.307-.264-.132-1.562-.77-1.804-.858-.241-.088-.418-.132-.594.132-.176.265-.682.858-.836 1.034-.154.176-.308.198-.573.066-.264-.132-1.117-.412-2.126-1.313-.785-.7-1.314-1.564-1.468-1.828-.154-.264-.016-.407.117-.539.12-.12.264-.308.396-.462.132-.154.176-.264.264-.44.088-.176.044-.33-.022-.462-.066-.132-.594-1.431-.814-1.963-.214-.517-.433-.448-.594-.456-.153-.008-.33-.008-.506-.008-.176 0-.462.066-.704.33-.242.264-.924.903-.924 2.199 0 1.296.946 2.552 1.078 2.728.132.176 1.861 2.842 4.508 3.986.63.27 1.12.432 1.503.553.633.201 1.21.172 1.665.105.508-.074 1.562-.638 1.782-1.254.22-.616.22-1.144.154-1.254z"/></svg>
     </a>
 
-    <!-- Top Bar -->
     <div class="top-bar">
         <span data-i18n="top_address">📍 Main Road, Kadayanallur – 627 751</span>
         <div class="top-contact">
             <a href="tel:+918973109844">📞 8973109844</a>
-            <a href="https://wa.me/918973109844">💬 WhatsApp</a>
+            <a href="tel:+918300985240">📞 8300985240</a>
+            <a href="mailto:a2zkdnl@gmail.com">✉ a2zkdnl@gmail.com</a>
         </div>
     </div>
 
-    <!-- NAVIGATION -->
-    <nav class="nav">
+    <nav class="nav" aria-label="Primary Navigation">
         <a class="logo" href="index.html">
-            <img src="logo.jpg" alt="A to Z Travels Logo">
+            <img src="assets/logo-mark.svg" alt="A to Z Travels Emblem" width="42" height="42">
             <div class="logo-text">
                 <div class="ln">A to Z Travels</div>
-                <div class="ls">Umrah & Gulf Services</div>
+                <div class="ls">Umrah &amp; Gulf Services</div>
             </div>
         </a>
         <div class="nav-right">
             <ul class="nav-links">
                 <li><a href="index.html" data-i18n="nav_home">Home</a></li>
-                <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
-                <li><a href="hajj-umrah.html" data-i18n="nav_hajj">Hajj & Umrah</a></li>
-                <li><a href="services.html" data-i18n="nav_services">Services</a></li>
-                <li><a href="eservices.html" data-i18n="nav_eservices">e-Services</a></li>
-                <li><a href="social-media.html" class="active" data-i18n="nav_social">Social Media</a></li>
-                <li><a href="contact.html" data-i18n="nav_contact">Contact Us</a></li>
+                <li><a href="hajj-umrah.html" data-i18n="nav_hajj">Hajj &amp; Umrah</a></li>
+                <li><a href="services.html" data-i18n="nav_services">Flights &amp; Visas</a></li>
+                <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                <li class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-btn active" aria-expanded="false" aria-haspopup="true">
+                        <span data-i18n="nav_more">More Services</span> <span class="nav-caret" aria-hidden="true">▾</span>
+                    </button>
+                    <div class="nav-dropdown-menu" role="menu">
+                        <a href="eservices.html" role="menuitem"><span data-i18n="nav_eservices">e-Services</span><small data-i18n="nav_eservices_sub">TN Govt &amp; Certificates</small></a>
+                        <a href="social-media.html" class="active" role="menuitem"><span data-i18n="nav_social">Social Media</span><small data-i18n="nav_social_sub">Local Marketing Plans</small></a>
+                    </div>
+                </li>
+                <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
             </ul>
-            <div class="lang-switch">
-                <button class="lang-btn active" onclick="switchLanguage('en')" id="btn-en">EN</button>
-                <button class="lang-btn" onclick="switchLanguage('ta')" id="btn-ta">தமிழ்</button>
+            <div class="lang-switch" role="group" aria-label="Language switch">
+                <button type="button" class="lang-btn active" onclick="switchLanguage('en')" id="btn-en" aria-pressed="true">EN</button>
+                <button type="button" class="lang-btn" onclick="switchLanguage('ta')" id="btn-ta" aria-pressed="false">தமிழ்</button>
             </div>
-            <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+            <button type="button" class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu">
                 <span></span><span></span><span></span>
             </button>
         </div>
-        <div class="mobile-menu" id="mobileMenu">
-            <a href="index.html" onclick="toggleMenu()" data-i18n="nav_home">Home</a>
-            <a href="about.html" onclick="toggleMenu()" data-i18n="nav_about">About Us</a>
-            <a href="hajj-umrah.html" onclick="toggleMenu()" data-i18n="nav_hajj">Hajj & Umrah</a>
-            <a href="services.html" onclick="toggleMenu()" data-i18n="nav_services">Services</a>
-            <a href="gulf-services.html" onclick="toggleMenu()" data-i18n="nav_gulf">Gulf Services</a>
-            <a href="eservices.html" onclick="toggleMenu()" data-i18n="nav_eservices">e-Services</a>
-            <a href="social-media.html" onclick="toggleMenu()" data-i18n="nav_social">Social Media</a>
-            <a href="contact.html" onclick="toggleMenu()" data-i18n="nav_contact">Contact Us</a>
-        </div>
     </nav>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-container">
-            <h1 class="h1">
-                <span data-i18n="sm_h1_p1">Digital Growth</span><br>
-                <span data-i18n="sm_h1_p2">for <span>Local Businesses</span></span>
-            </h1>
-            <p class="hsub" data-i18n="sm_h1_sub">Grow your business with Facebook, Instagram and WhatsApp marketing — affordable packages for Kadayanallur.</p>
+    <div class="mobile-backdrop" id="mobileBackdrop" onclick="closeMenu()"></div>
+    <aside class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
+        <div class="mobile-menu-head">
+            <span>A to Z Travels</span>
+            <button type="button" class="mobile-close" onclick="closeMenu()" aria-label="Close Menu">✕</button>
         </div>
-    </section>
+        <div class="mobile-menu-label" data-i18n="m_travel">Travel &amp; Pilgrimage</div>
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="hajj-umrah.html" data-i18n="nav_hajj">Hajj &amp; Umrah</a>
+        <a href="services.html" data-i18n="nav_services">Flights &amp; Visas</a>
+        <a href="about.html" data-i18n="nav_about">About</a>
+        <a href="contact.html" data-i18n="nav_contact">Contact</a>
+        <div class="mobile-menu-label" data-i18n="m_local">Local Digital Services</div>
+        <a href="eservices.html" data-i18n="nav_eservices">e-Services</a>
+        <a href="social-media.html" class="active" data-i18n="nav_social">Social Media</a>
+    </aside>
 
-    <!-- PRICING PLANS GRID -->
-    <section>
-        <div class="section-header">
-            <span class="sl" data-i18n="sm_sl">Digital Growth</span>
-            <h2 class="st" data-i18n="sm_st">Affordable Marketing Plans</h2>
-        </div>
-        
-        <div class="sm-grid">
-            <!-- Plan 01 -->
-            <div class="sm-card">
-                <div class="sm-card-head">
-                    <span class="icon">🚀</span>
-                    <div>
-                        <span class="plan-label" data-i18n="sm_p1_l">Plan 01</span>
-                        <h3 data-i18n="sm_p1_t">Basic Package</h3>
+    <main id="main">
+        <section class="hero-sub hero-social">
+            <div class="hero-overlay"></div>
+            <div class="hero-sub-inner">
+                <h1 class="h1">
+                    <span data-i18n="sm_h1_p1">Digital Growth</span><br>
+                    <span class="hl" data-i18n="sm_h1_p2">for Local Businesses</span>
+                </h1>
+                <p class="hsub" data-i18n="sm_h1_sub">Grow your business with Facebook, Instagram and WhatsApp marketing — affordable packages for Kadayanallur.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <span class="sl" data-i18n="sm_sl">Digital Growth</span>
+                <h2 class="st" data-i18n="sm_st">Affordable Marketing Plans</h2>
+            </div>
+            <div class="sm-grid">
+                <article class="sm-card">
+                    <div class="sm-card-head"><span class="icon" aria-hidden="true">🚀</span><div><span class="plan-label" data-i18n="sm_p1_l">Plan 01</span><h3 data-i18n="sm_p1_t">Basic Package</h3></div></div>
+                    <ul class="svc-list">
+                        <li data-i18n="sm_p1_f1">FB &amp; Instagram page setup</li>
+                        <li data-i18n="sm_p1_f2">8 custom graphic posts / month</li>
+                        <li data-i18n="sm_p1_f3">Captions in Tamil &amp; English</li>
+                        <li data-i18n="sm_p1_f4">Basic Comment management</li>
+                        <li data-i18n="sm_p1_f5">Monthly performance report</li>
+                    </ul>
+                    <div style="padding: 22px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06);">
+                        <a href="https://wa.me/918973109844?text=Basic%20Social%20Media%20Package" class="btn-wa-pulse" target="_blank" rel="noopener noreferrer" data-i18n="sm_cta1">Get Started</a>
                     </div>
-                </div>
-                <ul class="svc-list">
-                    <li data-i18n="sm_p1_f1">FB & Instagram page setup</li>
-                    <li data-i18n="sm_p1_f2">8 custom graphic posts / month</li>
-                    <li data-i18n="sm_p1_f3">Captions in Tamil & English</li>
-                    <li data-i18n="sm_p1_f4">Basic Comment management</li>
-                    <li data-i18n="sm_p1_f5">Monthly performance report</li>
-                </ul>
-                <div style="padding: 25px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05);">
-                    <a href="https://wa.me/918973109844?text=Basic%20Social%20Media%20Package" class="btn-wa-pulse" style="font-size:12px;">Get Started</a>
-                </div>
-            </div>
-
-            <!-- Plan 02 -->
-            <div class="sm-card" style="border-color: var(--primary-gold);">
-                <div class="sm-card-head" style="background: rgba(201, 168, 76, 0.1);">
-                    <span class="icon">💎</span>
-                    <div>
-                        <span class="plan-label" data-i18n="sm_p2_l">Plan 02 — Popular</span>
-                        <h3 data-i18n="sm_p2_t">Standard Package</h3>
+                </article>
+                <article class="sm-card" style="border-color: var(--primary-gold);">
+                    <div class="sm-card-head" style="background: rgba(201, 168, 76, 0.12);"><span class="icon" aria-hidden="true">💎</span><div><span class="plan-label" data-i18n="sm_p2_l">Plan 02 — Popular</span><h3 data-i18n="sm_p2_t">Standard Package</h3></div></div>
+                    <ul class="svc-list">
+                        <li data-i18n="sm_p2_f1">FB, IG &amp; WhatsApp Business</li>
+                        <li data-i18n="sm_p2_f2">16 posts + 8 stories / month</li>
+                        <li data-i18n="sm_p2_f3">Reels &amp; Short Video content</li>
+                        <li data-i18n="sm_p2_f4">Paid Ad campaigns setup</li>
+                        <li data-i18n="sm_p2_f5">Bi-weekly analytics report</li>
+                    </ul>
+                    <div style="padding: 22px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06);">
+                        <a href="https://wa.me/918973109844?text=Standard%20Social%20Media%20Package" class="btn-wa-pulse" target="_blank" rel="noopener noreferrer" data-i18n="sm_cta2">Choose Popular</a>
                     </div>
-                </div>
-                <ul class="svc-list">
-                    <li data-i18n="sm_p2_f1">FB, IG & WhatsApp Business</li>
-                    <li data-i18n="sm_p2_f2">16 posts + 8 stories / month</li>
-                    <li data-i18n="sm_p2_f3">Reels & Short Video content</li>
-                    <li data-i18n="sm_p2_f4">Paid Ad campaigns setup</li>
-                    <li data-i18n="sm_p2_f5">Bi-weekly analytics report</li>
-                </ul>
-                <div style="padding: 25px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05);">
-                    <a href="https://wa.me/918973109844?text=Standard%20Social%20Media%20Package" class="btn-wa-pulse" style="font-size:12px;">Choose Popular</a>
-                </div>
-            </div>
-
-            <!-- Plan 03 -->
-            <div class="sm-card">
-                <div class="sm-card-head">
-                    <span class="icon">👑</span>
-                    <div>
-                        <span class="plan-label" data-i18n="sm_p3_l">Plan 03</span>
-                        <h3 data-i18n="sm_p3_t">Premium Package</h3>
+                </article>
+                <article class="sm-card">
+                    <div class="sm-card-head"><span class="icon" aria-hidden="true">👑</span><div><span class="plan-label" data-i18n="sm_p3_l">Plan 03</span><h3 data-i18n="sm_p3_t">Premium Package</h3></div></div>
+                    <ul class="svc-list">
+                        <li data-i18n="sm_p3_f1">Daily social media management</li>
+                        <li data-i18n="sm_p3_f2">Professional Reels production</li>
+                        <li data-i18n="sm_p3_f3">Advanced Meta Ads management</li>
+                        <li data-i18n="sm_p3_f4">Google My Business management</li>
+                        <li data-i18n="sm_p3_f5">Monthly strategy consultation</li>
+                    </ul>
+                    <div style="padding: 22px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06);">
+                        <a href="https://wa.me/918973109844?text=Premium%20Social%20Media%20Package" class="btn-wa-pulse" target="_blank" rel="noopener noreferrer" data-i18n="sm_cta3">Go Premium</a>
                     </div>
-                </div>
-                <ul class="svc-list">
-                    <li data-i18n="sm_p3_f1">Daily social media management</li>
-                    <li data-i18n="sm_p3_f2">Professional Reels production</li>
-                    <li data-i18n="sm_p3_f3">Advanced Meta Ads management</li>
-                    <li data-i18n="sm_p3_f4">Google My Business management</li>
-                    <li data-i18n="sm_p3_f5">Monthly strategy consultation</li>
-                </ul>
-                <div style="padding: 25px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05);">
-                    <a href="https://wa.me/918973109844?text=Premium%20Social%20Media%20Package" class="btn-wa-pulse" style="font-size:12px;">Go Premium</a>
-                </div>
+                </article>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- WHO WE HELP -->
-    <section style="background: rgba(13, 27, 46, 0.5);">
-        <div class="section-header">
-            <span class="sl" data-i18n="sm_biz_sl">Local Focus</span>
-            <h2 class="st" data-i18n="sm_biz_st">Perfect for Local Businesses</h2>
-        </div>
-        <div class="biz-grid">
-            <div class="biz-card">
-                <span class="biz-icon">🏪</span>
-                <h4 data-i18n="sm_b1_t">Local Shops</h4>
-                <p data-i18n="sm_b1_d">Textiles, Supermarkets, Furniture.</p>
+        <section style="background: rgba(13, 27, 46, 0.5);">
+            <div class="section-header">
+                <span class="sl" data-i18n="sm_biz_sl">Local Focus</span>
+                <h2 class="st" data-i18n="sm_biz_st">Perfect for Local Businesses</h2>
             </div>
-            <div class="biz-card">
-                <span class="biz-icon">🎓</span>
-                <h4 data-i18n="sm_b6_t">Colleges & Schools</h4>
-                <p data-i18n="sm_b6_d">Promote admissions and achievements.</p>
+            <div class="biz-grid">
+                <div class="biz-card"><span class="biz-icon" aria-hidden="true">🏪</span><h4 data-i18n="sm_b1_t">Local Shops</h4><p data-i18n="sm_b1_d">Textiles, Supermarkets, Furniture.</p></div>
+                <div class="biz-card"><span class="biz-icon" aria-hidden="true">🎓</span><h4 data-i18n="sm_b6_t">Colleges &amp; Schools</h4><p data-i18n="sm_b6_d">Promote admissions and achievements.</p></div>
+                <div class="biz-card"><span class="biz-icon" aria-hidden="true">🍽️</span><h4 data-i18n="sm_b2_t">Hotels</h4><p data-i18n="sm_b2_d">Daily posts, offers, attraction.</p></div>
+                <div class="biz-card"><span class="biz-icon" aria-hidden="true">🏥</span><h4 data-i18n="sm_b3_t">Clinics</h4><p data-i18n="sm_b3_d">Healthcare professional presence.</p></div>
+                <div class="biz-card"><span class="biz-icon" aria-hidden="true">🏢</span><h4 data-i18n="sm_b5_t">Agencies</h4><p data-i18n="sm_b5_d">Real estate and service centers.</p></div>
             </div>
-            <div class="biz-card">
-                <span class="biz-icon">🍽️</span>
-                <h4 data-i18n="sm_b2_t">Hotels</h4>
-                <p data-i18n="sm_b2_d">Daily posts, offers, attraction.</p>
-            </div>
-            <div class="biz-card">
-                <span class="biz-icon">🏥</span>
-                <h4 data-i18n="sm_b3_t">Clinics</h4>
-                <p data-i18n="sm_b3_d">Healthcare professional presence.</p>
-            </div>
-            <div class="biz-card">
-                <span class="biz-icon">🏢</span>
-                <h4 data-i18n="sm_b5_t">Agencies</h4>
-                <p data-i18n="sm_b5_d">Real estate and service centers.</p>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- TRUST STRIP -->
-    <div class="trust-strip">
-        <div class="trust-grid">
-            <div class="trust-item">
-                <h4 data-i18n="tr_sm1_t">Targeted Reach</h4>
-                <p data-i18n="tr_sm1_d">We specifically target customers in Kadayanallur and Tirunelveli district.</p>
-            </div>
-            <div class="trust-item">
-                <h4 data-i18n="tr_sm2_t">Content in Tamil</h4>
-                <p data-i18n="tr_sm2_d">Native language content that connects better with your local audience.</p>
-            </div>
-            <div class="trust-item">
-                <h4 data-i18n="tr_sm3_t">Affordable Rates</h4>
-                <p data-i18n="tr_sm3_d">Professional agency quality at prices suitable for small local businesses.</p>
+        <div class="trust-strip">
+            <div class="trust-grid">
+                <div class="trust-item"><h4 data-i18n="tr_sm1_t">Targeted Reach</h4><p data-i18n="tr_sm1_d">We specifically target customers in Kadayanallur and Tenkasi/Tirunelveli district.</p></div>
+                <div class="trust-item"><h4 data-i18n="tr_sm2_t">Content in Tamil</h4><p data-i18n="tr_sm2_d">Native language content that connects better with your local audience.</p></div>
+                <div class="trust-item"><h4 data-i18n="tr_sm3_t">Affordable Rates</h4><p data-i18n="tr_sm3_d">Professional agency quality at prices suitable for small local businesses.</p></div>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-top">
             <div class="f-col f-about">
-                <span class="f-logo-text">A to Z Travels</span>
-                <p data-i18n="footer_desc">Kadayanallur's premier travel consultancy since 2021. Bridging global travel standards with personalized local care for every Tamil family.</p>
+                <div class="f-brand">
+                    <img src="assets/logo-mark.svg" alt="A to Z Travels Emblem" width="40" height="40">
+                    <span class="f-logo-text">A to Z Travels</span>
+                </div>
+                <p data-i18n="f_desc">Serving Kadayanallur since 2021 with trusted Gulf air tickets, guided Hajj &amp; Umrah packages, visit visas, and government e-services.</p>
                 <div class="f-socials">
-                    <a href="https://www.facebook.com/atoztravel" class="f-social-icon" target="_blank" aria-label="Facebook">
+                    <a href="https://www.facebook.com/atoztravel" class="f-social-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                         <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
                     </a>
-                    <a href="https://www.instagram.com/atozonlineservicestravels/" class="f-social-icon" target="_blank" aria-label="Instagram">
+                    <a href="https://www.instagram.com/atozonlineservicestravels/" class="f-social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                         <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                     </a>
-                    <a href="https://wa.me/918973109844" class="f-social-icon" target="_blank" aria-label="WhatsApp">
+                    <a href="https://wa.me/918973109844" class="f-social-icon" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                         <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.891-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332 11.891-11.891 11.891-2.015 0-3.991-.51-5.747-1.474l-6.247 1.692zm6.75-4.414c1.554.921 3.03 1.385 4.603 1.385 5.481 0 9.941-4.459 9.941-9.941 0-2.648-1.031-5.143-2.906-7.018-1.875-1.875-4.37-2.906-7.035-2.906-5.481 0-9.941 4.459-9.941 9.941 0 1.847.51 3.528 1.474 4.864l-.97 3.543 3.734-.928zm11.367-7.38c-.066-.109-.241-.175-.506-.307-.264-.132-1.562-.77-1.804-.858-.241-.088-.418-.132-.594.132-.176.265-.682.858-.836 1.034-.154.176-.308.198-.573.066-.264-.132-1.117-.412-2.126-1.313-.785-.7-1.314-1.564-1.468-1.828-.154-.264-.016-.407.117-.539.12-.12.264-.308.396-.462.132-.154.176-.264.264-.44.088-.176.044-.33-.022-.462-.066-.132-.594-1.431-.814-1.963-.214-.517-.433-.448-.594-.456-.153-.008-.33-.008-.506-.008-.176 0-.462.066-.704.33-.242.264-.924.903-.924 2.199 0 1.296.946 2.552 1.078 2.728.132.176 1.861 2.842 4.508 3.986.63.27 1.12.432 1.503.553.633.201 1.21.172 1.665.105.508-.074 1.562-.638 1.782-1.254.22-.616.22-1.144.154-1.254z"/></svg>
                     </a>
-                    <a href="https://www.linkedin.com/company/travelsatoz/posts/?feedView=all" class="f-social-icon" target="_blank" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/company/travelsatoz/posts/?feedView=all" class="f-social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                     </a>
                 </div>
             </div>
-
             <div class="f-col">
-                <h4 data-i18n="f_travel">Travel Excellence</h4>
+                <h4 data-i18n="f_travel">Travel Services</h4>
                 <ul class="f-links">
+                    <li><a href="hajj-umrah.html" data-i18n="nav_hajj">Hajj &amp; Umrah</a></li>
                     <li><a href="services.html" data-i18n="svc_t1">Air Ticket Booking</a></li>
-                    <li><a href="gulf-services.html" data-i18n="svc_t3">Gulf Visit Visas</a></li>
-                    <li><a href="hajj-umrah.html" data-i18n="nav_hajj">Hajj & Umrah</a></li>
-                    <li><a href="services.html" data-i18n="svc_t4_p">Passport Services</a></li>
+                    <li><a href="services.html#gcc-visa" data-i18n="svc_t3">Gulf Visit Visas</a></li>
+                    <li><a href="services.html#passport-advisor" data-i18n="svc_t4_p">Passport Services</a></li>
                 </ul>
             </div>
-
             <div class="f-col">
-                <h4 data-i18n="f_digital">Digital e-Services</h4>
+                <h4 data-i18n="f_company">Explore</h4>
                 <ul class="f-links">
-                    <li><a href="eservices.html" data-i18n="es_c1_t">Revenue Certificates</a></li>
-                    <li><a href="eservices.html" data-i18n="es_c2_t">Smart Card Services</a></li>
-                    <li><a href="eservices.html" data-i18n="es_edu_t">College Admissions</a></li>
-                    <li><a href="eservices.html" data-i18n="es_con_t">Building Elevation</a></li>
+                    <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                    <li><a href="eservices.html" data-i18n="nav_eservices">e-Services</a></li>
+                    <li><a href="social-media.html" data-i18n="nav_social">Social Media</a></li>
+                    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
                 </ul>
             </div>
-
             <div class="f-col">
-                <h4 data-i18n="f_touch">Connect with Us</h4>
+                <h4 data-i18n="f_touch">Connect With Us</h4>
                 <div class="f-contact-item">
-                    <div class="f-contact-icon">
-                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                    </div>
-                    <div class="f-contact-text">
-                        <strong data-i18n="f_office">Main Office</strong>
-                        445/9, First Floor, Mohideen Pallivasal Complex, Main Road, Kadayanallur – 627 751.
-                    </div>
+                    <div class="f-contact-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+                    <div class="f-contact-text"><strong data-i18n="f_office">Main Office</strong>445/9, First Floor, Mohideen Pallivasal Complex, Main Road, Kadayanallur – 627 751.</div>
                 </div>
                 <div class="f-contact-item">
-                    <div class="f-contact-icon">
-                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.82 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1H3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                    </div>
-                    <div class="f-contact-text">
-                        <strong data-i18n="f_phone">Phone Support</strong>
-                        +91 8973109844
-                    </div>
+                    <div class="f-contact-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.82 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1H3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+                    <div class="f-contact-text"><strong data-i18n="f_phone">Phone &amp; WhatsApp</strong><a href="tel:+918973109844">+91 8973109844</a><br><a href="tel:+918300985240">+91 8300985240</a></div>
+                </div>
+                <div class="f-contact-item">
+                    <div class="f-contact-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+                    <div class="f-contact-text"><strong data-i18n="f_email">Email Enquiries</strong><a href="mailto:a2zkdnl@gmail.com">a2zkdnl@gmail.com</a></div>
                 </div>
             </div>
         </div>
-        <div class="footer-bottom" style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
-            <div class="f-copy" data-i18n="footer_copy">
-                &copy; 2025 A to Z Travels & Umrah Service. All rights reserved.
-            </div>
+        <div class="footer-bottom">
+            <div class="f-copy" data-i18n="footer_copy">© 2026 A to Z Travels &amp; Umrah Service. All rights reserved.</div>
+            <div class="f-copy" data-i18n="footer_tag">Kadayanallur, Tenkasi District, Tamil Nadu</div>
         </div>
     </footer>
 
     <script>
-        const translations = {
-            'en': {
-                'nav_home': 'Home', 'nav_about': 'About Us', 'nav_hajj': 'Hajj & Umrah', 'nav_services': 'Services', 'nav_gulf': 'Gulf Services', 'nav_eservices': 'e-Services', 'nav_social': 'Social Media', 'nav_contact': 'Contact Us',
-                'sm_h1_p1': 'Digital Growth', 'sm_h1_p2': 'for Local Businesses', 'sm_h1_sub': 'Grow your business with Facebook, Instagram and WhatsApp marketing — affordable packages for Kadayanallur.',
-                'sm_sl': 'Digital Growth', 'sm_st': 'Affordable Marketing Plans',
-                'sm_p1_l': 'Plan 01', 'sm_p1_t': 'Basic Package',
-                'sm_p1_f1': 'FB & Instagram page setup', 'sm_p1_f2': '8 custom graphic posts / month', 'sm_p1_f3': 'Captions in Tamil & English', 'sm_p1_f4': 'Basic Comment management', 'sm_p1_f5': 'Monthly performance report',
-                'sm_p2_l': 'Plan 02 — Popular', 'sm_p2_t': 'Standard Package',
-                'sm_p2_f1': 'FB, IG & WhatsApp Business', 'sm_p2_f2': '16 posts + 8 stories / month', 'sm_p2_f3': 'Reels & Short Video content', 'sm_p2_f4': 'Paid Ad campaigns setup', 'sm_p2_f5': 'Bi-weekly analytics report',
-                'sm_p3_l': 'Plan 03', 'sm_p3_t': 'Premium Package',
-                'sm_p3_f1': 'Daily social media management', 'sm_p3_f2': 'Professional Reels production', 'sm_p3_f3': 'Advanced Meta Ads management', 'sm_p3_f4': 'Google My Business management', 'sm_p3_f5': 'Monthly strategy consultation',
-                'sm_biz_sl': 'Local Focus', 'sm_biz_st': 'Perfect for Local Businesses',
-                'sm_b1_t': 'Local Shops', 'sm_b1_d': 'Textiles, Supermarkets, Furniture.',
-                'sm_b6_t': 'Colleges & Schools', 'sm_b6_d': 'Promote admissions and achievements.',
-                'sm_b2_t': 'Hotels', 'sm_b2_d': 'Daily posts, offers, attraction.',
-                'sm_b3_t': 'Clinics', 'sm_b3_d': 'Healthcare professional presence.',
-                'sm_b4_t': 'Coaching', 'sm_b4_d': 'Reach local students & parents.',
-                'sm_b5_t': 'Agencies', 'sm_b5_d': 'Real estate and service centers.',
-                'tr_sm1_t': 'Targeted Reach', 'tr_sm1_d': 'We specifically target customers in Kadayanallur and Tirunelveli district.',
-                'tr_sm2_t': 'Content in Tamil', 'tr_sm2_d': 'Native language content that connects better with your local audience.',
-                'tr_sm3_t': 'Affordable Rates', 'tr_sm3_d': 'Professional agency quality at prices suitable for small local businesses.',
-                'footer_desc': 'Kadayanallur\'s premier travel consultancy since 2021. Bridging global travel standards with personalized local care.',
-                'f_travel': 'Travel Excellence', 'f_digital': 'Digital e-Services', 'f_touch': 'Connect with Us', 'f_office': 'Main Office', 'f_phone': 'Phone Support',
-                'footer_copy': '© 2025 A to Z Travels & Umrah Service.',
-                'svc_t4_p': 'Passport Services', 'es_c1_t': 'Revenue Certificates', 'es_c2_t': 'Smart Card Services', 'es_edu_t': 'College Admissions', 'es_con_t': 'Building Elevation', 'svc_t1': 'Air Ticket Booking', 'svc_t3': 'Gulf Visit Visas'
+        window.PAGE_TRANSLATIONS = {
+            en: {
+                sm_h1_p1: 'Digital Growth', sm_h1_p2: 'for Local Businesses',
+                sm_h1_sub: 'Grow your business with Facebook, Instagram and WhatsApp marketing — affordable packages for Kadayanallur.',
+                sm_sl: 'Digital Growth', sm_st: 'Affordable Marketing Plans',
+                sm_p1_l: 'Plan 01', sm_p1_t: 'Basic Package',
+                sm_p1_f1: 'FB & Instagram page setup', sm_p1_f2: '8 custom graphic posts / month', sm_p1_f3: 'Captions in Tamil & English', sm_p1_f4: 'Basic Comment management', sm_p1_f5: 'Monthly performance report',
+                sm_p2_l: 'Plan 02 — Popular', sm_p2_t: 'Standard Package',
+                sm_p2_f1: 'FB, IG & WhatsApp Business', sm_p2_f2: '16 posts + 8 stories / month', sm_p2_f3: 'Reels & Short Video content', sm_p2_f4: 'Paid Ad campaigns setup', sm_p2_f5: 'Bi-weekly analytics report',
+                sm_p3_l: 'Plan 03', sm_p3_t: 'Premium Package',
+                sm_p3_f1: 'Daily social media management', sm_p3_f2: 'Professional Reels production', sm_p3_f3: 'Advanced Meta Ads management', sm_p3_f4: 'Google My Business management', sm_p3_f5: 'Monthly strategy consultation',
+                sm_cta1: 'Get Started', sm_cta2: 'Choose Popular', sm_cta3: 'Go Premium',
+                sm_biz_sl: 'Local Focus', sm_biz_st: 'Perfect for Local Businesses',
+                sm_b1_t: 'Local Shops', sm_b1_d: 'Textiles, Supermarkets, Furniture.',
+                sm_b6_t: 'Colleges & Schools', sm_b6_d: 'Promote admissions and achievements.',
+                sm_b2_t: 'Hotels', sm_b2_d: 'Daily posts, offers, attraction.',
+                sm_b3_t: 'Clinics', sm_b3_d: 'Healthcare professional presence.',
+                sm_b5_t: 'Agencies', sm_b5_d: 'Real estate and service centers.',
+                tr_sm1_t: 'Targeted Reach', tr_sm1_d: 'We specifically target customers in Kadayanallur and Tenkasi/Tirunelveli district.',
+                tr_sm2_t: 'Content in Tamil', tr_sm2_d: 'Native language content that connects better with your local audience.',
+                tr_sm3_t: 'Affordable Rates', tr_sm3_d: 'Professional agency quality at prices suitable for small local businesses.'
             },
-            'ta': {
-                'nav_home': 'முகப்பு', 'nav_about': 'எங்களைப் பற்றி', 'nav_hajj': 'ஹஜ் & உம்ரா', 'nav_services': 'சேவைகள்', 'nav_gulf': 'வளைகுடா சேவைகள்', 'nav_eservices': 'மின் சேவைகள்', 'nav_social': 'சமூக ஊடகம்', 'nav_contact': 'தொடர்பு கொள்ள',
-                'sm_h1_p1': 'டிஜிட்டல் வளர்ச்சி', 'sm_h1_p2': 'உள்ளூர் வணிகங்களுக்கு', 'sm_h1_sub': 'ஃபேஸ்புக், இன்ஸ்டாகிராம் மற்றும் வாட்ஸ்அப் மூலம் உங்களின் உள்ளூர் வணிகத்தை வளர்க்கலாம்.',
-                'sm_sl': 'டிஜிட்டல் வளர்ச்சி', 'sm_st': 'குறைந்த விலை மார்க்கெட்டிங் திட்டங்கள்',
-                'sm_p1_l': 'திட்டம் 01', 'sm_p1_t': 'அடிப்படைத் தொகுப்பு',
-                'sm_p1_f1': 'FB & இன்ஸ்டாகிராம் பக்க அமைப்பு', 'sm_p1_f2': 'மாதம் 8 பிரத்யேக கிராஃபிக் பதிவுகள்', 'sm_p1_f3': 'தமிழ் மற்றும் ஆங்கிலத்தில் தலைப்புகள்', 'sm_p1_f4': 'அடிப்படை கருத்து மேலாண்மை', 'sm_p1_f5': 'மாதாந்திர செயல்திறன் அறிக்கை',
-                'sm_p2_l': 'திட்டம் 02 — பிரபலம்', 'sm_p2_t': 'தரமான தொகுப்பு',
-                'sm_p2_f1': 'FB, IG & வாட்ஸ்அப் வணிகம்', 'sm_p2_f2': 'மாதம் 16 பதிவுகள் + 8 ஸ்டோரிகள்', 'sm_p2_f3': 'ரீல்ஸ் மற்றும் குறுகிய வீடியோக்கள்', 'sm_p2_f4': 'கட்டண விளம்பர பிரச்சாரங்கள்', 'sm_p2_f5': 'இருவார செயல்திறன் அறிக்கை',
-                'sm_p3_l': 'திட்டம் 03', 'sm_p3_t': 'பிரீமியம் தொகுப்பு',
-                'sm_p3_f1': 'தினசரி சமூக ஊடக மேலாண்மை', 'sm_p3_f2': 'தொழில்முறை ரீல்ஸ் தயாரிப்பு', 'sm_p3_f3': 'மேம்பட்ட மெட்டா விளம்பரங்கள்', 'sm_p3_f4': 'கூகுள் வணிக மேலாண்மை', 'sm_p3_f5': 'மாதாந்திர ஆலோசனை',
-                'sm_biz_sl': 'உள்ளூர் முன்னுரிமை', 'sm_biz_st': 'உள்ளூர் வணிகங்களுக்கு ஏற்றது',
-                'sm_b1_t': 'உள்ளூர் கடைகள்', 'sm_b1_d': 'ஜவுளி, சூப்பர் மார்க்கெட், பர்னிச்சர்.',
-                'sm_b6_t': 'கல்லூரிகள் & பள்ளிகள்', 'sm_b6_d': 'சேர்க்கை மற்றும் சாதனைகளை மக்களிடம் கொண்டு செல்லலாம்.',
-                'sm_b2_t': 'ஹோட்டல்கள்', 'sm_b2_d': 'தினசரி பதிவுகள், சலுகைகள்.',
-                'sm_b3_t': 'கிளினிக்குகள்', 'sm_b3_d': 'மருத்துவ நிபுணர்களுக்கான டிஜிட்டல் பக்கம்.',
-                'sm_b4_t': 'பயிற்சி மையங்கள்', 'sm_b4_d': 'மாணவர்கள் & பெற்றோரைச் சென்றடையலாம்.',
-                'sm_b5_t': 'ஏஜென்சிகள்', 'sm_b5_d': 'ரியல் எஸ்டேட் மற்றும் சேவை மையங்கள்.',
-                'tr_sm1_t': 'இலக்கு ரீச்', 'tr_sm1_d': 'கடையநல்லூர் மற்றும் தென்காசி மாவட்ட வாடிக்கையாளர்களை மட்டுமே இலக்காகக் கொள்கிறோம்.',
-                'tr_sm2_t': 'தமிழில் பதிவுகள்', 'tr_sm2_d': 'உள்ளூர் மக்களோடு எளிதில் இணைய தாய்மொழி உள்ளடக்கம்.',
-                'tr_sm3_t': 'குறைந்த கட்டணம்', 'tr_sm3_d': 'சிறு வணிகங்களுக்கு ஏற்ற குறைந்த விலையில் தரமான சேவை.',
-                'footer_desc': '2021 முதல் கடையநல்லூரில் சிறந்த சேவை. உலகளாவிய தரத்தையும் உள்ளூர் மக்களின் தேவையையும் அறிந்து சேவை செய்கிறோம்.',
-                'f_travel': 'சிறந்த பயணச் சேவைகள்', 'f_digital': 'டிஜிட்டல் மின்-சேவைகள்', 'f_touch': 'எங்களைத் தொடர்பு கொள்ள', 'f_office': 'தலைமை அலுவலகம்', 'f_phone': 'தொலைபேசி உதவி',
-                'footer_copy': '© 2025 A to Z Travels & Umrah Service.',
-                'svc_t4_p': 'பாஸ்போர்ட் சேவை', 'es_c1_t': 'வருவாய்த்துறை சான்றிதழ்', 'es_c2_t': 'ரேஷன் கார்டு சேவை', 'es_edu_t': 'கல்லூரி சேர்க்கை', 'es_con_t': 'வீட்டு வரைபடம்', 'svc_t1': 'விமான டிக்கெட்', 'svc_t3': 'வளைகுடா விசா'
+            ta: {
+                sm_h1_p1: 'டிஜிட்டல் வளர்ச்சி', sm_h1_p2: 'உள்ளூர் வணிகங்களுக்கு',
+                sm_h1_sub: 'ஃபேஸ்புக், இன்ஸ்டாகிராம் மற்றும் வாட்ஸ்அப் மூலம் உங்களின் உள்ளூர் வணிகத்தை வளர்க்கலாம்.',
+                sm_sl: 'டிஜிட்டல் வளர்ச்சி', sm_st: 'குறைந்த விலை மார்க்கெட்டிங் திட்டங்கள்',
+                sm_p1_l: 'திட்டம் 01', sm_p1_t: 'அடிப்படைத் தொகுப்பு',
+                sm_p1_f1: 'FB & இன்ஸ்டாகிராம் பக்க அமைப்பு', sm_p1_f2: 'மாதம் 8 பிரத்யேக கிராஃபிக் பதிவுகள்', sm_p1_f3: 'தமிழ் மற்றும் ஆங்கிலத்தில் தலைப்புகள்', sm_p1_f4: 'அடிப்படை கருத்து மேலாண்மை', sm_p1_f5: 'மாதாந்திர செயல்திறன் அறிக்கை',
+                sm_p2_l: 'திட்டம் 02 — பிரபலம்', sm_p2_t: 'தரமான தொகுப்பு',
+                sm_p2_f1: 'FB, IG & வாட்ஸ்அப் வணிகம்', sm_p2_f2: 'மாதம் 16 பதிவுகள் + 8 ஸ்டோரிகள்', sm_p2_f3: 'ரீல்ஸ் மற்றும் குறுகிய வீடியோக்கள்', sm_p2_f4: 'கட்டண விளம்பர பிரச்சாரங்கள்', sm_p2_f5: 'இருவார செயல்திறன் அறிக்கை',
+                sm_p3_l: 'திட்டம் 03', sm_p3_t: 'பிரீமியம் தொகுப்பு',
+                sm_p3_f1: 'தினசரி சமூக ஊடக மேலாண்மை', sm_p3_f2: 'தொழில்முறை ரீல்ஸ் தயாரிப்பு', sm_p3_f3: 'மேம்பட்ட மெட்டா விளம்பரங்கள்', sm_p3_f4: 'கூகுள் வணிக மேலாண்மை', sm_p3_f5: 'மாதாந்திர ஆலோசனை',
+                sm_cta1: 'தொடங்கவும்', sm_cta2: 'பிரபலமானதைத் தேர்க', sm_cta3: 'பிரீமியம் பெறுக',
+                sm_biz_sl: 'உள்ளூர் முன்னுரிமை', sm_biz_st: 'உள்ளூர் வணிகங்களுக்கு ஏற்றது',
+                sm_b1_t: 'உள்ளூர் கடைகள்', sm_b1_d: 'ஜவுளி, சூப்பர் மார்க்கெட், பர்னிச்சர்.',
+                sm_b6_t: 'கல்லூரிகள் & பள்ளிகள்', sm_b6_d: 'சேர்க்கை மற்றும் சாதனைகளை மக்களிடம் கொண்டு செல்லலாம்.',
+                sm_b2_t: 'ஹோட்டல்கள்', sm_b2_d: 'தினசரி பதிவுகள், சலுகைகள்.',
+                sm_b3_t: 'கிளினிக்குகள்', sm_b3_d: 'மருத்துவ நிபுணர்களுக்கான டிஜிட்டல் பக்கம்.',
+                sm_b5_t: 'ஏஜென்சிகள்', sm_b5_d: 'ரியல் எஸ்டேட் மற்றும் சேவை மையங்கள்.',
+                tr_sm1_t: 'இலக்கு ரீச்', tr_sm1_d: 'கடையநல்லூர் மற்றும் தென்காசி மாவட்ட வாடிக்கையாளர்களை மட்டுமே இலக்காகக் கொள்கிறோம்.',
+                tr_sm2_t: 'தமிழில் பதிவுகள்', tr_sm2_d: 'உள்ளூர் மக்களோடு எளிதில் இணைய தாய்மொழி உள்ளடக்கம்.',
+                tr_sm3_t: 'குறைந்த கட்டணம்', tr_sm3_d: 'சிறு வணிகங்களுக்கு ஏற்ற குறைந்த விலையில் தரமான சேவை.'
             }
         };
-
-        function switchLanguage(lang) {
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang][key]) el.innerText = translations[lang][key];
-            });
-            document.body.className = 'a2z lang-' + lang;
-            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById(`btn-${lang}`).classList.add('active');
-            localStorage.setItem('preferredLang', lang);
-        }
-
-        function toggleMenu() {
-            const menu = document.getElementById('mobileMenu');
-            menu.classList.toggle('active');
-        }
-
-        window.onload = () => {
-            switchLanguage(localStorage.getItem('preferredLang') || 'en');
-        };
     </script>
+    <script src="assets/app.js" defer></script>
 </body>
 </html>
